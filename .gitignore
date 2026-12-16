@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 *.tmp
 tests/.package-test-*/
+
+# 本地模型密钥配置（模板见 model.env.example）
+/model.env

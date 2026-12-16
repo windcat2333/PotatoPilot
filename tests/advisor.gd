@@ -79,6 +79,22 @@ func _init():
 	check(advisor.advise(req, now + 1000).empty(), "polling cannot extend an elapsed deadline")
 	advisor.free()
 
+	var probe = Advisor.new()
+	var prev_thinking = OS.get_environment("POTATO_THINKING")
+	var prev_json = OS.get_environment("POTATO_JSON_MODE")
+	OS.set_environment("POTATO_THINKING", "disabled")
+	check(probe._payload("deepseek-flash", "{}").get("thinking", {}).get("type", "") == "disabled",
+		"configured thinking switch reaches the request body")
+	OS.set_environment("POTATO_THINKING", "sideways")
+	check(not probe._payload("m", "{}").has("thinking"), "unknown thinking mode is ignored")
+	OS.set_environment("POTATO_THINKING", "enabled")
+	OS.set_environment("POTATO_JSON_MODE", "1")
+	check(probe._payload("m", "{}").get("response_format", {}).get("type", "") == "json_object",
+		"JSON output mode is opt-in")
+	OS.set_environment("POTATO_THINKING", prev_thinking)
+	OS.set_environment("POTATO_JSON_MODE", prev_json)
+	probe.free()
+
 	var plain = Advisor.new()
 	var previous_base = OS.get_environment("POTATO_API_BASE")
 	OS.set_environment("POTATO_API_BASE", "")

@@ -66,10 +66,7 @@ func _start_http(now) -> void:
 		_result = {}
 		last_status = "invalid_config"
 		return
-	var payload = {"model":model, "messages":[
-		{"role":"system", "content":SYSTEM_PROMPT},
-		{"role":"user", "content":_request_json}
-	]}
+	var payload = _payload(model, _request_json)
 	var headers = PoolStringArray(["Content-Type: application/json", "Authorization: Bearer " + key])
 	_http = HTTPRequest.new()
 	_http.max_redirects = 0
@@ -83,6 +80,19 @@ func _start_http(now) -> void:
 		last_status = "request_failed"
 		return
 	last_status = "pending"
+
+
+func _payload(model, request_json) -> Dictionary:
+	var payload = {"model":model, "messages":[
+		{"role":"system", "content":SYSTEM_PROMPT},
+		{"role":"user", "content":request_json}
+	]}
+	var thinking = OS.get_environment("POTATO_THINKING").strip_edges().to_lower()
+	if thinking in ["enabled", "disabled"]:
+		payload["thinking"] = {"type":thinking}
+	if OS.get_environment("POTATO_JSON_MODE").strip_edges() == "1":
+		payload["response_format"] = {"type":"json_object"}
+	return payload
 
 
 func _dispose_http() -> void:

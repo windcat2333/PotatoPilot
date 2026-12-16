@@ -47,6 +47,8 @@ Set-Location D:\game
 
 配置游戏进程可读取的 `POTATO_API_BASE`、`POTATO_MODEL`、`POTATO_API_KEY`。基础地址包含服务的版本路径，例如 `https://provider.example/v1`，程序会拼接 `/chat/completions`。远端使用 HTTPS，本机回环可用 HTTP。首次配置或更改后重新启动 Steam 和游戏，让游戏进程继承环境变量。密钥留在环境变量里。
 
+DeepSeek 示例：`POTATO_API_BASE=https://api.deepseek.com`、`POTATO_MODEL=deepseek-flash`（官方模型名，即 DeepSeek-V4.1-Flash）。将 `model.env` 里的 `POTATO_API_KEY` 填好（模板见 `model.env.example`，该文件已被忽略），运行 `.\set-model-env.ps1` 写入用户环境变量。DeepSeek 默认开启思考模式，建议同时设置 `POTATO_THINKING=disabled`；`POTATO_JSON_MODE=1` 可选启用 `response_format=json_object`。两个变量未设置时不会随请求发送。
+
 AI 商店预算从该槽首次进入购物处理起算，共 10 秒。首次最多等模型 3.5 秒，刷新后若出现高价值机会可追加一次，最多 1.8 秒。程序预留 2 秒执行本地决策。模型只收到结构化购物状态和当前候选动作，可给出构筑、权重、刷新预算或合法动作。未配置、回复无效或超时时回退到本地策略。在本地双人模式下，计时和就绪仅针对 P2，P1 自己决定何时出发。
 
 ## 复盘
