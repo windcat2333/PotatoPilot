@@ -1,0 +1,31 @@
+{
+  "avoid": ["item_bait", "item_bloody_hand"],
+  "routes": {
+    "melee": {"ratings": {"item_power_generator": 5, "item_triangle_of_power": 4}},
+    "ranged": {"ratings": {"item_baby_with_a_beard": 10}},
+    "elemental": {"ratings": {}},
+    "engineering": {"ratings": {}}
+  },
+  "synergies": {
+    "gun": {
+      "set": "set_gun",
+      "ratings": {"item_bandana": 13, "item_piercing_bullet": 7, "item_ricochet": 12, "item_pumpkin": 5}
+    },
+    "heavy": {"set": "set_heavy", "priority": 1.2},
+    "ethereal": {"set": "set_ethereal", "effect": "growth", "priority": 1.2},
+    "stick": {"family": "weapon_stick", "priority": 1.85},
+    "primitive": {"set": "set_primitive"},
+    "support": {"set": "set_support", "effect": "support", "priority": 1.15},
+    "elemental": {"set": "set_elemental"},
+    "tool": {"set": "set_tool"},
+    "explosive": {"set": "set_explosive"},
+    "precise": {"set": "set_precise"},
+    "blade": {"set": "set_blade"},
+    "blunt": {"set": "set_blunt"},
+    "medical": {"set": "set_medical"},
+    "medieval": {"set": "set_medieval"},
+    "musical": {"set": "set_musical"},
+    "naval": {"set": "set_naval"},
+    "unarmed": {"set": "set_unarmed"}
+  }
+}

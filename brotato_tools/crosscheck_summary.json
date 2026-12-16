@@ -1,0 +1,25 @@
+{
+  "built_at": "2026-12-15T18:10:32+08:00",
+  "total_entries": 521,
+  "counts_by_kind": {
+    "item": 289,
+    "enemy": 38,
+    "weapon": 97,
+    "character": 75,
+    "stat": 22
+  },
+  "counts_by_match": {
+    "exact": 391,
+    "none": 115,
+    "alias": 13,
+    "game_only": 2
+  },
+  "counts_by_verification": {
+    "verified": 390,
+    "wiki_only": 112,
+    "wiki_broken": 3,
+    "alias_verified": 13,
+    "partial": 1,
+    "game_only": 2
+  }
+}

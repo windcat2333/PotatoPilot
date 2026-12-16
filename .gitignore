@@ -1,0 +1,7 @@
+# 历史归档、观战素材与本地缓存（不纳入版本库）
+/archive/
+/observations/
+__pycache__/
+*.pyc
+*.tmp
+tests/.package-test-*/

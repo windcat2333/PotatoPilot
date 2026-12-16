@@ -1,0 +1,20 @@
+{
+  "weapon": "auto",
+  "risk": 1.0,
+  "reserve": 0,
+  "avoid": ["item_bait"],
+  "combat": {
+    "reserve_fraction": 0.55,
+    "reserve_decay_seconds": 10.0,
+    "recovery_weight": 0.7,
+    "pickup_weight": 2.5,
+    "prediction_seconds": 0.45,
+    "heartbeat_seconds": 0
+  },
+  "weights": {
+    "stat_max_hp": 1.4, "stat_armor": 4, "stat_dodge": 1,
+    "stat_hp_regeneration": 1.2, "stat_lifesteal": 2,
+    "stat_attack_speed": 1, "stat_percent_damage": 1, "stat_crit_chance": 1,
+    "stat_speed": 0.6, "stat_range": 0.12, "stat_harvesting": 0.85, "stat_luck": 0.6
+  }
+}
