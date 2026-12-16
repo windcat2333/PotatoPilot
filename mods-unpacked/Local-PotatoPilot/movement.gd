@@ -22,6 +22,8 @@ func get_movement() -> Vector2:
 		return .get_movement()
 	var pilot = root.get_meta("potato_pilot")
 	var player = get_parent()
+	if pilot.observing:
+		pilot.observer.on_player_tick(player, get_tree().current_scene)
 	if not pilot.controls(player.player_index):
 		return .get_movement()
 	var main = get_tree().current_scene

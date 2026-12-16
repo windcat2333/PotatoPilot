@@ -51,6 +51,12 @@ DeepSeek 示例：`POTATO_API_BASE=https://api.deepseek.com`、`POTATO_MODEL=dee
 
 AI 商店预算从该槽首次进入购物处理起算，共 10 秒。首次最多等模型 3.5 秒，刷新后若出现高价值机会可追加一次，最多 1.8 秒。程序预留 2 秒执行本地决策。模型只收到结构化购物状态和当前候选动作，可给出构筑、权重、刷新预算或合法动作。未配置、回复无效或超时时回退到本地策略。在本地双人模式下，计时和就绪仅针对 P2，P1 自己决定何时出发。
 
+## 手动游玩观测（只记录，不接管）
+
+手动游玩时按 F9 开启观测（或启动参数 `--potato-observe`）：不接管走位、购物和升级，只把逐波战斗数据和商店决策写进 `%APPDATA%\Brotato\potato-observer.jsonl`，再按 F9 关闭。和 F8 自动接管互斥，开启其中一个会关掉另一个。达到 2 MiB 后下一次写入会重置该文件。
+
+事件：`wave_start`（开波时生命、金币、等级、武器、道具数和属性）、`battle_summary`（最低生命、承伤、恢复、拾取、敌人积压、clear_surplus 等）、`shop_enter`（金币、刷新价、货架、武器、道具、属性）、`shop_change`（买、刷新、锁定、回收及变化前后差异）、`shop_leave`、`upgrade_offer`、`upgrade`、`upgrade_reroll`、`loot`。`.\pilot.ps1 observe` 打印最近一次观测的逐波汇总。
+
 ## 复盘
 
 事件写入 `%APPDATA%\Brotato\potato-pilot.jsonl`。达到 2 MiB 后，下一次写入会重置该文件。需跨局保存时先导出。`enabled` 记录版本和策略哈希，`scene` 记录当前载入的策略哈希。排错看 `%APPDATA%\Brotato\logs\godot.log` 与 `modloader.log`。

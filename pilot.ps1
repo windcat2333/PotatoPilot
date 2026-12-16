@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('build','install','play','status','test','strategy','report')]
+    [ValidateSet('build','install','play','status','test','strategy','report','observe')]
     [string]$Action = 'status',
     [string]$Game = 'D:\steam\steamapps\common\Brotato',
     [string]$Godot = "$env:TEMP\brotato-godot-test-35\Godot_v3.6.1-stable_win64.exe"
@@ -41,6 +41,48 @@ if ($Action -eq 'status') {
     if (Test-Path $events) {
         Write-Output "Last event file update: $((Get-Item $events).LastWriteTime)"
         Get-Content $events -Tail 6
+    }
+    $observeLog = Join-Path $dataDir 'potato-observer.jsonl'
+    if (Test-Path -LiteralPath $observeLog) {
+        Write-Output "Last observer log update: $((Get-Item -LiteralPath $observeLog).LastWriteTime)"
+    }
+    return
+}
+if ($Action -eq 'observe') {
+    $observeLog = Join-Path $dataDir 'potato-observer.jsonl'
+    if (-not (Test-Path -LiteralPath $observeLog)) { throw 'No observer events. Press F9 in game to observe a run first.' }
+    $orows = @(Get-Content -LiteralPath $observeLog -Encoding UTF8 | ConvertFrom-Json)
+    $start = 0
+    for ($i = $orows.Count - 1; $i -ge 0; $i--) {
+        if ($orows[$i].event -eq 'observe_start') { $start = $i; break }
+    }
+    $orows = $orows[$start..($orows.Count - 1)]
+    $waves = @{}
+    foreach ($r in $orows) {
+        $w = [int]$r.wave
+        if ($w -le 0) { continue }
+        if (-not $waves.Contains($w)) {
+            $waves[$w] = [ordered]@{ Wave = $w; MinHP = ''; MaxHP = ''; Damage = ''; Healing = ''; Collected = $null
+                Peak = ''; Secs = ''; GoldIn = ''; GoldOut = ''; Rerolls = ''; Bought = @(); Upgrades = @() }
+        }
+        switch ($r.event) {
+            'battle_summary' {
+                $waves[$w].MinHP = $r.min_hp; $waves[$w].MaxHP = $r.max_hp; $waves[$w].Damage = $r.damage
+                $waves[$w].Healing = $r.healing; $waves[$w].Collected = $r.collected_materials
+                $waves[$w].Peak = $r.enemy_pressure.peak_alive; $waves[$w].Secs = [math]::Round([double]$r.duration)
+            }
+            'shop_enter' { $waves[$w].GoldIn = $r.gold }
+            'shop_leave' { $waves[$w].GoldOut = $r.gold_out; $waves[$w].Rerolls = $r.rerolls; $waves[$w].Bought = @($r.bought) }
+            'upgrade' { $waves[$w].Upgrades += $r.id }
+        }
+    }
+    foreach ($k in ($waves.Keys | Sort-Object)) {
+        $v = $waves[$k]
+        [pscustomobject]@{
+            Wave = $v.Wave; MinHP = $v.MinHP; MaxHP = $v.MaxHP; Damage = $v.Damage; Healing = $v.Healing
+            Collected = $v.Collected; Peak = $v.Peak; Secs = $v.Secs; GoldIn = $v.GoldIn; GoldOut = $v.GoldOut
+            Rerolls = $v.Rerolls; Bought = ($v.Bought -join ','); Upgrades = ($v.Upgrades -join ',')
+        }
     }
     return
 }
@@ -129,7 +171,7 @@ if ((Test-Path -LiteralPath $target -PathType Leaf) -and (Get-FileHash -LiteralP
     if (-not (Test-Path -LiteralPath $backup)) { Copy-Item -LiteralPath $target -Destination $backup }
     if ((Get-FileHash -LiteralPath $backup).Hash -ne $originalHash) { throw "Invalid preserved package: $backup" }
 }
-$names = @('manifest.json', 'mod_main.gd', 'movement.gd', 'brain.gd', 'survival.gd', 'advisor.gd',
+$names = @('manifest.json', 'mod_main.gd', 'movement.gd', 'brain.gd', 'survival.gd', 'advisor.gd', 'observer.gd',
     'economy.gd', 'shopping.gd', 'LICENSE-Botato.txt', 'strategy.json')
 $names += Get-ChildItem -LiteralPath "$source/coop" -Filter '*.gd' -File | Sort-Object Name | ForEach-Object { "coop/$($_.Name)" }
 $names += Get-ChildItem -LiteralPath "$source/builds" -Filter '*.json' -File | Sort-Object Name | ForEach-Object { "builds/$($_.Name)" }

@@ -25,7 +25,7 @@ try {
     $archive = [IO.Compression.ZipFile]::OpenRead("$fixture/dist/Local-PotatoPilot.zip")
     try {
         $mustShip = @('manifest.json','mod_main.gd','brain.gd','movement.gd','survival.gd','shopping.gd','economy.gd',
-            'advisor.gd','LICENSE-Botato.txt','strategy.json','builds/well_rounded.json','coop/slots.gd')
+            'advisor.gd','observer.gd','LICENSE-Botato.txt','strategy.json','builds/well_rounded.json','coop/slots.gd')
         $mustShip += Get-ChildItem -LiteralPath "$fixture/$source/coop" -Filter '*.gd' -File | ForEach-Object { "coop/$($_.Name)" }
         $mustShip += Get-ChildItem -LiteralPath "$fixture/$source/builds" -Filter '*.json' -File | ForEach-Object { "builds/$($_.Name)" }
         $expected = @($mustShip | Sort-Object -Unique | ForEach-Object { "$source/$_" })

@@ -3,6 +3,7 @@ extends Node
 const Brain = preload("res://mods-unpacked/Local-PotatoPilot/brain.gd")
 const Shopping = preload("res://mods-unpacked/Local-PotatoPilot/shopping.gd")
 const Advisor = preload("res://mods-unpacked/Local-PotatoPilot/advisor.gd")
+const Observer = preload("res://mods-unpacked/Local-PotatoPilot/observer.gd")
 const Slots = preload("res://mods-unpacked/Local-PotatoPilot/coop/slots.gd")
 const PLAN = "res://mods-unpacked/Local-PotatoPilot/strategy.json"
 const LOG_PATH = "user://potato-pilot.jsonl"
@@ -15,7 +16,9 @@ const COOP_EXTENSIONS = [
 var brain = Brain.new()
 var shopping = Shopping.new()
 var advisor = Advisor.new()
+var observer = Observer.new()
 var enabled = false
+var observing = false
 var conflicting_mod = false
 var deadline = 0
 var last_scene = 0
@@ -47,13 +50,38 @@ func _ready():
 	if conflicting_mod or get_tree().root.has_node("AutobattlerOptions"):
 		print("[PotatoPilot] Disabled because Botato is active.")
 		return
-	print("[PotatoPilot] ready (F8)")
+	print("[PotatoPilot] ready (F8 autopilot / F9 observe)")
 	if "--potato-pilot" in OS.get_cmdline_args():
 		toggle()
+	elif "--potato-observe" in OS.get_cmdline_args():
+		toggle_observe()
 
 func _input(event):
-	if event is InputEventKey and event.pressed and not event.echo and event.scancode == KEY_F8:
-		toggle()
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.scancode == KEY_F8:
+			toggle()
+		elif event.scancode == KEY_F9:
+			toggle_observe()
+
+func toggle_observe():
+	if observing:
+		stop_observe("manual")
+		return
+	if conflicting_mod or get_tree().root.has_node("AutobattlerOptions"):
+		print("[PotatoPilot] Turn off Botato before observing.")
+		return
+	if enabled:
+		stop("observe")
+	observing = true
+	observer.start(self, VERSION)
+	print("[PotatoPilot] OBSERVE ON")
+
+func stop_observe(reason):
+	if not observing:
+		return
+	observer.stop(reason)
+	observing = false
+	print("[PotatoPilot] OBSERVE OFF ", reason)
 
 func toggle():
 	if enabled:
@@ -64,6 +92,8 @@ func toggle():
 		return
 	if not load_plan():
 		return
+	if observing:
+		stop_observe("autopilot")
 	# Movement shares this dictionary and reinitializes it when the wave key is absent.
 	battle_summary.clear()
 	shopping.reset()
@@ -136,6 +166,8 @@ func record(kind, fields):
 	log_file.close()
 
 func _process(_delta):
+	if observing:
+		observer.poll(self)
 	if not can_use_controls() or OS.get_ticks_msec() < deadline:
 		return
 	var scene = get_tree().current_scene
