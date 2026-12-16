@@ -1,0 +1,691 @@
+{
+  "schema_version": 1,
+  "id": "explosive_aoe",
+  "name": "爆炸轰炸（榴弹/火箭/火球）",
+  "character": "character_well_rounded",
+  "character_zh": "全能者",
+  "archetype": "ranged",
+  "tags": [
+    "远程",
+    "爆炸",
+    "范围",
+    "清群",
+    "Boss"
+  ],
+  "difficulty": "中等",
+  "summary": "榴弹发射器 + 火箭筒 + 火球构建全屏爆炸；6 件爆炸套装 +25% 爆炸范围、4 件重型 +15% 伤害；爆裂弹 +60% 爆炸伤害、塑性炸药 +25% 范围、银质子弹打 Boss +25%。",
+  "core_idea": "爆炸伤害吃远程伤害、百分比伤害与专用道具；范围扩大后清群效率极高。前期用木板（近战三系 0.6 缩放，爆炸+火）或粘性手雷/粉碎者过渡，中期换成榴弹/火箭/火球。注意：爆炸武器不吃穿透、弹跳、弹射类道具；也不适合堆暴击/攻速（火箭/榴弹装填慢、暴击收益低）。",
+  "stat_priorities": [
+    {
+      "stat": "stat_ranged_damage",
+      "label": "远程伤害",
+      "priority": 1,
+      "phase": "全程",
+      "target": "主输出",
+      "note": "榴弹/火箭/火球吃远程/元素，主体是远程"
+    },
+    {
+      "stat": "stat_attack_speed",
+      "label": "攻速",
+      "priority": 2,
+      "phase": "中期",
+      "target": "30–50%",
+      "note": "提高投掷频率；但别为攻速牺牲生存或范围"
+    },
+    {
+      "stat": "stat_percent_damage",
+      "label": "伤害 %",
+      "priority": 3,
+      "phase": "全程",
+      "target": "随缘叠",
+      "note": "通用乘区"
+    },
+    {
+      "stat": "stat_max_hp",
+      "label": "最大生命",
+      "priority": 4,
+      "phase": "中期",
+      "target": "90–120",
+      "note": "爆炸流贴身风险高，水熊虫+血量保命"
+    },
+    {
+      "stat": "stat_armor",
+      "label": "护甲",
+      "priority": 5,
+      "phase": "中后期",
+      "target": "10–15",
+      "note": "抵消玻璃大炮/蜂蜜等扣甲"
+    },
+    {
+      "stat": "stat_lifesteal",
+      "label": "吸血",
+      "priority": 6,
+      "phase": "后期",
+      "target": "5–10%",
+      "note": "可配少量吸血，范围命中触发"
+    },
+    {
+      "stat": "stat_hp_regeneration",
+      "label": "生命再生",
+      "priority": 7,
+      "phase": "后期",
+      "target": "5–10",
+      "note": "配合外星魔法"
+    },
+    {
+      "stat": "stat_harvesting",
+      "label": "收获",
+      "priority": 8,
+      "phase": "前 6 波",
+      "target": "21–30",
+      "note": "前期补经济"
+    }
+  ],
+  "sets": [
+    {
+      "set": "set_explosive",
+      "name": "爆炸 / Explosive",
+      "target_count": 6,
+      "bonus_at_target": "6 件：+25% 爆炸范围",
+      "ladder": "2/3/4/5/6 件：+5/+10/+15/+20/+25% 爆炸范围",
+      "note": "2/3/4/5/6 件为 +5/+10/+15/+20/+25% 爆炸范围"
+    },
+    {
+      "set": "set_heavy",
+      "name": "重型 / Heavy",
+      "target_count": 4,
+      "bonus_at_target": "4 件：+15% 伤害",
+      "ladder": "2/3/4/5/6 件：+5/+10/+15/+20/+25% 伤害",
+      "note": "榴弹发射器、火箭筒、核弹发射器均为重型+爆炸；4 件重型同时给 +15% 伤害"
+    }
+  ],
+  "weapon_progression": [
+    {
+      "phase": "开局（1–3 波）",
+      "weapons": [
+        {
+          "id": "weapon_plank",
+          "zh": "木板",
+          "tier": 1,
+          "count": 1,
+          "role": "近战爆炸过渡",
+          "note": "吃近战/元素/工程 三 0.6 缩放，便宜"
+        },
+        {
+          "id": "weapon_sticky_grenade",
+          "zh": "粘性手雷",
+          "tier": 1,
+          "count": 1,
+          "role": "远程爆炸过渡"
+        }
+      ],
+      "note": "也可用 shredder 过渡（gun+explosive）；前期拿到 grenade_launcher 立即换"
+    },
+    {
+      "phase": "前期（4–8 波）",
+      "weapons": [
+        {
+          "id": "weapon_grenade_launcher",
+          "zh": "榴弹发射器",
+          "tier": 2,
+          "count": 1,
+          "role": "远程爆炸核心"
+        },
+        {
+          "id": "weapon_shredder",
+          "zh": "粉碎者",
+          "tier": 2,
+          "count": 1,
+          "role": "过渡清群"
+        },
+        {
+          "id": "weapon_fireball",
+          "zh": "火球",
+          "tier": 2,
+          "count": 1,
+          "role": "范围燃烧"
+        }
+      ],
+      "note": "优先凑爆炸 2–3 件；看到爆裂弹/塑性炸药/炸药就买"
+    },
+    {
+      "phase": "中期（9–14 波）",
+      "weapons": [
+        {
+          "id": "weapon_grenade_launcher",
+          "zh": "榴弹发射器",
+          "tier": 3,
+          "count": 2,
+          "role": "远程爆炸核心"
+        },
+        {
+          "id": "weapon_rocket_launcher",
+          "zh": "火箭筒",
+          "tier": 3,
+          "count": 2,
+          "role": "远程爆炸核心"
+        },
+        {
+          "id": "weapon_fireball",
+          "zh": "火球",
+          "tier": 3,
+          "count": 2,
+          "role": "范围火球"
+        }
+      ],
+      "note": "爆炸 6 件 +25% 范围，重型 4 件 +15% 伤害成型；补最大生命/护甲"
+    },
+    {
+      "phase": "后期（15–20 波）",
+      "weapons": [
+        {
+          "id": "weapon_grenade_launcher",
+          "zh": "榴弹发射器",
+          "tier": 4,
+          "count": 2,
+          "role": "清群主武器"
+        },
+        {
+          "id": "weapon_rocket_launcher",
+          "zh": "火箭筒",
+          "tier": 4,
+          "count": 2,
+          "role": "Boss/单体"
+        },
+        {
+          "id": "weapon_fireball",
+          "zh": "火球",
+          "tier": 4,
+          "count": 2,
+          "role": "范围/元素"
+        }
+      ],
+      "note": "火球可换 1 把 nuclear_launcher_4（重型+爆炸，吃远程+元素双倍率）或近战 plasma_sledgehammer_4 / DEX-troyer_4 / power_fist_4"
+    }
+  ],
+  "final_loadout": [
+    {
+      "id": "weapon_grenade_launcher",
+      "zh": "榴弹发射器",
+      "tier": 4,
+      "count": 2,
+      "role": "清群主武器",
+      "sets": [
+        "heavy",
+        "explosive"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 212,
+        "damage": 30,
+        "cooldown_frames": 10,
+        "crit_chance": 0.2,
+        "range": 450,
+        "scaling": [
+          "ranged_damagex1"
+        ]
+      }
+    },
+    {
+      "id": "weapon_rocket_launcher",
+      "zh": "火箭筒",
+      "tier": 4,
+      "count": 2,
+      "role": "Boss/单体爆发",
+      "sets": [
+        "heavy",
+        "explosive"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 207,
+        "damage": 80,
+        "cooldown_frames": 45,
+        "crit_chance": 0.03,
+        "range": 600,
+        "scaling": [
+          "ranged_damagex1"
+        ]
+      }
+    },
+    {
+      "id": "weapon_fireball",
+      "zh": "火球",
+      "tier": 4,
+      "count": 2,
+      "role": "范围 / 火焰",
+      "sets": [
+        "explosive",
+        "fire"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 140,
+        "damage": 20,
+        "cooldown_frames": 40,
+        "crit_chance": 0.03,
+        "range": 500,
+        "scaling": [
+          "elemental_damagex0.75"
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "核弹版",
+      "changes": [
+        {
+          "id": "weapon_nuclear_launcher",
+          "zh": "核弹发射器",
+          "tier": 4,
+          "count": 1,
+          "role": "替换 1 把火球"
+        }
+      ],
+      "note": "60→120 伤 × 远程+元素 双 1.0 缩放，1.83 秒一发；Boss 杀手，清小怪偏慢"
+    },
+    {
+      "name": "近战爆炸补位",
+      "changes": [
+        {
+          "id": "weapon_power_fist",
+          "zh": "强拳",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把火球"
+        }
+      ],
+      "note": "强拳 80 伤 ×1.0 近战、附带爆炸，4 级 0.03 秒一击；MetaBrotato 的 Well Rounded 爆炸/收获套路常用"
+    },
+    {
+      "name": "爆炸工具人版",
+      "changes": [
+        {
+          "id": "weapon_dextroyer",
+          "zh": "DEX终结者",
+          "tier": 4,
+          "count": 1,
+          "role": "替换 1 把榴弹"
+        }
+      ],
+      "note": "传奇+爆炸，近战吃近战+工程，适合工程/近战装混杂时；注意传奇套装 -20 最大生命"
+    }
+  ],
+  "item_priorities": [
+    {
+      "priority": "S",
+      "label": "核心",
+      "items": [
+        {
+          "id": "item_explosive_shells",
+          "zh": "爆裂弹",
+          "tier": 4,
+          "price": 100,
+          "stats": [
+            "+60 % Explosion Damage",
+            "+15 % Explosion Size",
+            "-15 % Damage"
+          ],
+          "why": "+60% 爆炸伤害 +15% 爆炸范围（-15% 伤害，净收益仍高）"
+        },
+        {
+          "id": "item_plastic_explosive",
+          "zh": "塑性炸药",
+          "tier": 3,
+          "price": 60,
+          "stats": [
+            "+25 % Explosion Size"
+          ],
+          "why": "+25% 爆炸范围，清群质变"
+        },
+        {
+          "id": "item_dynamite",
+          "zh": "炸药",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+15 % Explosion Damage"
+          ],
+          "why": "+15% 爆炸伤害，白装便宜"
+        },
+        {
+          "id": "item_silver_bullet",
+          "zh": "银质子弹",
+          "tier": 3,
+          "price": 70,
+          "stats": [
+            "+25% damage against bosses and elites"
+          ],
+          "why": "对 Boss/精英伤害 +25%，19–20 波核心"
+        },
+        {
+          "id": "item_honey",
+          "zh": "蜂蜜",
+          "tier": 3,
+          "price": 70,
+          "stats": [
+            "+3 Ranged Damage",
+            "+10 % Explosion Damage",
+            "+5 % Explosion Size",
+            "-3 % Speed",
+            "-3 % Dodge"
+          ],
+          "why": "+3 远程 +10% 爆炸伤害 +5% 爆炸范围（-3% 速度/闪避）"
+        },
+        {
+          "id": "item_tardigrade",
+          "zh": "水熊虫",
+          "tier": 3,
+          "price": 50,
+          "stats": [
+            "Nullifies the damage of one hit taken every wave"
+          ],
+          "why": "每波免疫一次伤害，爆炸流贴身容错"
+        },
+        {
+          "id": "item_alien_magic",
+          "zh": "外星魔法",
+          "tier": 3,
+          "price": 85,
+          "stats": [
+            "+8 Max HP",
+            "+3 HP Regeneration",
+            "-8 Luck"
+          ],
+          "why": "+8 最大生命 +3 生命再生（-8 幸运）"
+        },
+        {
+          "id": "item_heavy_bullets",
+          "zh": "重型子弹",
+          "tier": 4,
+          "price": 100,
+          "stats": [
+            "+5 Ranged Damage",
+            "+10 % Damage",
+            "+10 Range",
+            "-5 % Attack Speed",
+            "-5 % Crit Chance"
+          ],
+          "why": "+5 远程 +10% 伤害 +10 范围（-5% 攻速 -5% 暴击，爆炸流不靠暴击）"
+        }
+      ]
+    },
+    {
+      "priority": "A",
+      "label": "高价值",
+      "items": [
+        {
+          "id": "item_glass_cannon",
+          "zh": "玻璃大炮",
+          "tier": 3,
+          "price": 75,
+          "stats": [
+            "+25 % Damage",
+            "-3 Armor"
+          ],
+          "why": "+25% 伤害（-3 护甲）；有护甲/水熊虫兜底时拿"
+        },
+        {
+          "id": "item_ball_and_chain",
+          "zh": "链球",
+          "tier": 3,
+          "price": 75,
+          "stats": [
+            "+15 % Damage",
+            "+3 Armor",
+            "+5 Knockback",
+            "-3 % Speed",
+            "Weapons have a minimum cooldown of 0.75 seconds between attacks"
+          ],
+          "why": "+15% 伤害 +3 护甲 +5 击退（-3% 速度；最小冷却 0.75s 对榴弹/火箭影响小，但会限制快武器）"
+        },
+        {
+          "id": "item_triangle_of_power",
+          "zh": "三角之力",
+          "tier": 3,
+          "price": 65,
+          "stats": [
+            "+20 % Damage",
+            "+1 Armor",
+            "-2 % Damage when you take damage until the end of the wave"
+          ],
+          "why": "+20% 伤害 +1 护甲"
+        },
+        {
+          "id": "item_medal",
+          "zh": "勋章",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+3 Max HP",
+            "+3 % Damage",
+            "+1 Armor",
+            "+3 % Speed",
+            "-4 % Crit Chance"
+          ],
+          "why": "+3 最大生命 +3% 伤害 +1 护甲 +3% 速度（-4% 暴击）"
+        },
+        {
+          "id": "item_missile",
+          "zh": "导弹",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+10 % Damage",
+            "-4 % Attack Speed"
+          ],
+          "why": "+10% 伤害（-4% 攻速）"
+        },
+        {
+          "id": "item_lantern",
+          "zh": "灯笼",
+          "tier": 4,
+          "price": 100,
+          "stats": [
+            "+10 % Damage",
+            "+50 Range",
+            "+15 Knockback",
+            "Knocks nearby enemies back every 3 seconds",
+            "In Nightmare difficulty, fog visibility increases by 75%"
+          ],
+          "why": "+10% 伤害 +50 范围 +15 击退，每 3 秒击退身边敌人"
+        },
+        {
+          "id": "item_warrior_helmet",
+          "zh": "士兵头盔",
+          "tier": 3,
+          "price": 80,
+          "stats": [
+            "+3 Armor",
+            "+5 Max HP",
+            "-5 % Speed"
+          ],
+          "why": "+3 护甲 +5 最大生命（-5% 速度）"
+        },
+        {
+          "id": "item_metal_plate",
+          "zh": "金属板",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+2 Armor",
+            "-3 % Damage"
+          ],
+          "why": "+2 护甲（-3% 伤害）"
+        },
+        {
+          "id": "item_leather_vest",
+          "zh": "皮革背心",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+2 Armor",
+            "+6 % Dodge",
+            "-3 Max HP"
+          ],
+          "why": "+2 护甲 +6% 闪避（-3 最大生命）"
+        },
+        {
+          "id": "item_alien_eyes",
+          "zh": "异形眼球",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "Shoots 6 alien eyes around you every 3 seconds dealing 6 (+50%) damage each"
+          ],
+          "why": "每 3 秒放 6 颗异形眼球（6+50% 伤害），补清杂"
+        },
+        {
+          "id": "item_fertilizer",
+          "zh": "肥料",
+          "tier": 1,
+          "price": 15,
+          "stats": [
+            "+8 Harvesting",
+            "-1 Melee Damage"
+          ],
+          "why": "前期 +8 收获（-1 近战）"
+        },
+        {
+          "id": "item_little_frog",
+          "zh": "小青蛙",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+20% pickup range",
+            "+10 Harvesting",
+            "-3 % Dodge"
+          ],
+          "why": "前期 +10 收获 +20% 拾取（-3% 闪避）"
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "label": "可选 / 情境",
+      "items": [
+        {
+          "id": "item_cape",
+          "zh": "斗篷",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "+5 % Life Steal",
+            "+20 % Dodge",
+            "-2 Melee Damage",
+            "-2 Ranged Damage",
+            "-2 Elemental Damage"
+          ],
+          "why": "+5% 吸血 +20% 闪避（-2 近/远/元素，会扣 2 远程）"
+        },
+        {
+          "id": "item_hourglass",
+          "zh": "沙漏",
+          "tier": 4,
+          "price": 100,
+          "stats": [
+            "Turns back time, decreasing the current wave count by 1",
+            "Start the next wave with 1 HP"
+          ],
+          "why": "回退 1 波（下波 1 血开局），仅作容错/重打"
+        }
+      ]
+    }
+  ],
+  "avoid_items": [
+    {
+      "id": "item_bandana",
+      "zh": "头巾",
+      "tier": 3,
+      "price": 75,
+      "stats": [
+        "Projectiles pierce through 1 additional target",
+        "-10 % Damage"
+      ],
+      "why": "穿透 +1 对爆炸弹无效，还 -10% 伤害"
+    },
+    {
+      "id": "item_ricochet",
+      "zh": "跳弹",
+      "tier": 4,
+      "price": 110,
+      "stats": [
+        "Your projectiles gain +1 bounce",
+        "-25 % Damage"
+      ],
+      "why": "弹跳对爆炸弹无效，-25% 伤害纯亏"
+    },
+    {
+      "id": "item_sharp_bullet",
+      "zh": "尖头子弹",
+      "tier": 1,
+      "price": 25,
+      "stats": [
+        "Projectiles pierce through 1 additional target",
+        "-20% Piercing Damage",
+        "-5 % Damage",
+        "-3 Knockback"
+      ],
+      "why": "穿透向，爆炸不吃"
+    },
+    {
+      "id": "item_pumpkin",
+      "zh": "南瓜",
+      "tier": 2,
+      "price": 40,
+      "stats": [
+        "+15% Piercing Damage. Can't go above base damage",
+        "-2 % Damage"
+      ],
+      "why": "+15% 穿透伤害，爆炸不吃"
+    },
+    {
+      "id": "item_pocket_factory",
+      "zh": "口袋工厂",
+      "tier": 2,
+      "price": 75,
+      "stats": [
+        "+2 Engineering",
+        "Killing a tree spawns a turret"
+      ],
+      "why": "工程向，爆炸流不拿"
+    },
+    {
+      "id": "item_bloody_hand",
+      "zh": "血淋淋的手",
+      "tier": 4,
+      "price": 110,
+      "stats": [
+        "+10 % Life Steal",
+        "+2 % Damage for every 1 % Life Steal you have",
+        "You take 1 damage per second (does not give invulnerability time)"
+      ],
+      "why": "见 B：自伤且吸血利用率低"
+    }
+  ],
+  "shop_rules": [
+    "看到爆裂弹/塑性炸药/炸药必拿；爆炸流 60% 强度来自范围与爆伤道具。",
+    "武器只买 榴弹发射器/火箭筒/火球（及过渡木板/粘性手雷/粉碎者）；不买穿透/弹射武器。",
+    "前 6 波可拿收获到 21–30；第 7 波起把钱投入爆炸装与防御，13 波后补护甲/水熊虫/外星魔法。",
+    "第 19–20 波前留银质子弹；榴弹/火箭的射击节奏慢，别用攻速装挤掉生存格。"
+  ],
+  "sources": [
+    {
+      "title": "MetaBrotato – Artificer Ultimate Explosive Overload（爆炸装搭配）",
+      "url": "https://www.metabrotato.com/strategies/artificer-ultimate-explosive-overload"
+    },
+    {
+      "title": "MetaBrotato – Ranger Explosive Ranged Fury",
+      "url": "https://www.metabrotato.com/strategies/ranger-explosive-ranged-fury/"
+    },
+    {
+      "title": "MetaBrotato – Multitasker Explosive Multitasker（Silver Bullet / Tardigrade）",
+      "url": "https://www.metabrotato.com/strategies/multitasker-explosive-multitasker/"
+    },
+    {
+      "title": "Brotato Wiki – Weapon Classes（Explosive/Heavy 套装）",
+      "url": "https://brotato.wiki.spellsandguns.com/Weapon_class"
+    }
+  ]
+}

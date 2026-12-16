@@ -1,0 +1,160 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/windcat2333/PotatoPilot/角色档案/全能者/builds/schema.json",
+  "title": "PotatoPilot 全能者 Build 参考文件",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "name", "character", "character_zh", "archetype",
+    "tags", "difficulty", "summary", "core_idea", "stat_priorities", "sets",
+    "weapon_progression", "final_loadout", "variants", "item_priorities",
+    "avoid_items", "shop_rules", "sources"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "name": { "type": "string" },
+    "character": { "type": "string" },
+    "character_zh": { "type": "string" },
+    "archetype": { "type": "string", "enum": ["ranged", "melee", "elemental", "engineering", "hybrid"] },
+    "tags": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "difficulty": { "type": "string" },
+    "summary": { "type": "string" },
+    "core_idea": { "type": "string" },
+    "stat_priorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stat", "label", "priority", "phase", "target", "note"],
+        "properties": {
+          "stat": { "type": "string" },
+          "label": { "type": "string" },
+          "priority": { "type": "integer", "minimum": 1 },
+          "phase": { "type": "string" },
+          "target": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "stat_notes": { "type": "array", "items": { "type": "string" } },
+    "sets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["set", "name", "target_count", "bonus_at_target", "ladder"],
+        "properties": {
+          "set": { "type": "string", "pattern": "^set_[a-z]+$" },
+          "name": { "type": "string" },
+          "target_count": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "bonus_at_target": { "type": "string" },
+          "ladder": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "weapon_progression": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["phase", "weapons", "note"],
+        "properties": {
+          "phase": { "type": "string" },
+          "weapons": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "zh", "tier"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^weapon_[a-z0-9_]+$" },
+                "zh": { "type": "string" },
+                "tier": { "type": "integer", "minimum": 1, "maximum": 4 },
+                "count": { "type": "integer", "minimum": 1, "maximum": 6 },
+                "role": { "type": "string" },
+                "note": { "type": "string" }
+              }
+            }
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "final_loadout": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "zh", "tier"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^weapon_[a-z0-9_]+$" },
+          "zh": { "type": "string" },
+          "tier": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "count": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "role": { "type": "string" },
+          "note": { "type": "string" },
+          "sets": { "type": "array", "items": { "type": "string" } },
+          "tier_stats": { "type": "object" }
+        }
+      }
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "changes", "note"],
+        "properties": {
+          "name": { "type": "string" },
+          "changes": { "type": "array", "items": { "type": "object" } },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "item_priorities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["priority", "label", "items"],
+        "properties": {
+          "priority": { "type": "string", "enum": ["S", "A", "B"] },
+          "label": { "type": "string" },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/definitions/item_ref" }
+          }
+        }
+      }
+    },
+    "avoid_items": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/item_ref" }
+    },
+    "shop_rules": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "url"],
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "item_ref": {
+      "type": "object",
+      "required": ["id", "zh", "why"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^item_[a-z0-9_]+$" },
+        "zh": { "type": "string" },
+        "tier": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "price": { "type": ["number", "integer", "null"] },
+        "stats": { "type": "array", "items": { "type": "string" } },
+        "why": { "type": "string" }
+      }
+    }
+  }
+}

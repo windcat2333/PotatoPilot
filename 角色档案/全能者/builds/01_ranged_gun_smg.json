@@ -1,0 +1,702 @@
+{
+  "schema_version": 1,
+  "id": "ranged_gun_smg",
+  "name": "枪械弹幕（SMG 连射）",
+  "character": "character_well_rounded",
+  "character_zh": "全能者",
+  "archetype": "ranged",
+  "tags": [
+    "远程",
+    "枪械",
+    "高攻速",
+    "直伤",
+    "新手友好"
+  ],
+  "difficulty": "容易",
+  "summary": "以冲锋枪为核心、双管霰弹枪补近距爆发，激光枪作高倍率单发备选。前期把收获推到 21–40 后转向远程伤害、攻速和吸血；枪械 6 件给 +50 范围，站桩弹幕融化怪群。",
+  "core_idea": "冲锋枪单发低但 0.05–0.07 秒一发，吃满攻速、吸血和附加弹丸效果；双管霰弹枪近身爆发清群。全能者自带 +5 最大生命、+5% 速度、+8 收获，没有负面词条，是最容易上手的一套。关键原则：只拿枪械（或枪械+重型）远程武器，不因便宜买近战/元素武器；先合成同家族到高品阶，再补第二家族。",
+  "stat_priorities": [
+    {
+      "stat": "stat_harvesting",
+      "label": "收获",
+      "priority": 1,
+      "phase": "1–8 波",
+      "target": "21 起步，40 封顶",
+      "note": "全能者初始 +8；肥料/背包/树木/疤痕/小青蛙快速到 21，中后期到 40 后停止加权重"
+    },
+    {
+      "stat": "stat_ranged_damage",
+      "label": "远程伤害",
+      "priority": 2,
+      "phase": "全程",
+      "target": "主输出",
+      "note": "SMG 0.5–0.8 远程缩放，激光枪 4–6 倍缩放"
+    },
+    {
+      "stat": "stat_attack_speed",
+      "label": "攻速",
+      "priority": 3,
+      "phase": "前期起",
+      "target": "40–60%+",
+      "note": "提升 SMG 出弹频率与吸血触发次数"
+    },
+    {
+      "stat": "stat_percent_damage",
+      "label": "伤害 %",
+      "priority": 4,
+      "phase": "中期起",
+      "target": "随缘叠",
+      "note": "通用乘区，重型/头巾/跳弹有负伤害需抵消"
+    },
+    {
+      "stat": "stat_lifesteal",
+      "label": "吸血",
+      "priority": 5,
+      "phase": "中期",
+      "target": "10–15%",
+      "note": "高攻速弹幕的续航核心"
+    },
+    {
+      "stat": "stat_max_hp",
+      "label": "最大生命",
+      "priority": 6,
+      "phase": "中期",
+      "target": "80–100",
+      "note": "提高 19–20 波容错"
+    },
+    {
+      "stat": "stat_crit_chance",
+      "label": "暴击率",
+      "priority": 7,
+      "phase": "中后期",
+      "target": "30–50%",
+      "note": "暴击 x2，补输出"
+    },
+    {
+      "stat": "stat_armor",
+      "label": "护甲",
+      "priority": 8,
+      "phase": "后期",
+      "target": "10+",
+      "note": "后期承伤上限"
+    },
+    {
+      "stat": "stat_dodge",
+      "label": "闪避",
+      "priority": 9,
+      "phase": "后期",
+      "target": "上限 60%",
+      "note": "配合吸血站桩"
+    }
+  ],
+  "sets": [
+    {
+      "set": "set_gun",
+      "name": "枪械 / Gun",
+      "target_count": 6,
+      "bonus_at_target": "6 件：+50 范围",
+      "ladder": "2/3/4/5/6 件：+10/+20/+30/+40/+50 范围",
+      "note": "2 枪械起生效；6 枪械时极远射程，几乎全屏覆盖"
+    }
+  ],
+  "weapon_progression": [
+    {
+      "phase": "开局（1–3 波）",
+      "weapons": [
+        {
+          "id": "weapon_smg",
+          "zh": "冲锋枪",
+          "tier": 1,
+          "count": 1,
+          "role": "主输出",
+          "note": "商店出就买；没有则用 double_barrel_shotgun / pistol 过渡"
+        }
+      ],
+      "note": "先只买远程枪械；同时捡收获类低阶道具"
+    },
+    {
+      "phase": "前期（4–8 波）",
+      "weapons": [
+        {
+          "id": "weapon_smg",
+          "zh": "冲锋枪",
+          "tier": 2,
+          "count": 2,
+          "role": "主输出"
+        },
+        {
+          "id": "weapon_double_barrel_shotgun",
+          "zh": "双管霰弹枪",
+          "tier": 2,
+          "count": 1,
+          "role": "近距爆发"
+        }
+      ],
+      "note": "凑 2–3 把枪；同款优先二合一升阶；有 laser_gun_1 可拿来打工（40 伤 × 4 倍远程缩放）"
+    },
+    {
+      "phase": "中期（9–14 波）",
+      "weapons": [
+        {
+          "id": "weapon_smg",
+          "zh": "冲锋枪",
+          "tier": 3,
+          "count": 3,
+          "role": "主输出"
+        },
+        {
+          "id": "weapon_double_barrel_shotgun",
+          "zh": "双管霰弹枪",
+          "tier": 3,
+          "count": 2,
+          "role": "近距爆发"
+        },
+        {
+          "id": "weapon_laser_gun",
+          "zh": "激光枪",
+          "tier": 2,
+          "count": 1,
+          "role": "可选远程重炮",
+          "note": "替换 1 把 SMG 或霰弹枪，单体/Boss 强"
+        }
+      ],
+      "note": "开始补重型子弹、头巾、跳弹；收获到 40 后转远程/攻速"
+    },
+    {
+      "phase": "后期（15–20 波）",
+      "weapons": [
+        {
+          "id": "weapon_smg",
+          "zh": "冲锋枪",
+          "tier": 4,
+          "count": 4,
+          "role": "主输出"
+        },
+        {
+          "id": "weapon_double_barrel_shotgun",
+          "zh": "双管霰弹枪",
+          "tier": 4,
+          "count": 2,
+          "role": "近距爆发"
+        },
+        {
+          "id": "weapon_shredder",
+          "zh": "粉碎者",
+          "tier": 4,
+          "count": 1,
+          "role": "可选清群",
+          "note": "gun+explosive，替换 1 把霰弹枪"
+        }
+      ],
+      "note": "把双管霰弹枪和 SMG 拉到红；保证吸血 10–15%、护甲 10+"
+    }
+  ],
+  "final_loadout": [
+    {
+      "id": "weapon_smg",
+      "zh": "冲锋枪",
+      "tier": 4,
+      "count": 4,
+      "role": "主输出（枪械 6 件核心）",
+      "sets": [
+        "gun"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 149,
+        "damage": 8,
+        "cooldown_frames": 3,
+        "crit_chance": 0.01,
+        "range": 400,
+        "scaling": [
+          "ranged_damagex0.8"
+        ]
+      }
+    },
+    {
+      "id": "weapon_double_barrel_shotgun",
+      "zh": "双管霰弹枪",
+      "tier": 4,
+      "count": 2,
+      "role": "近距爆发 / 穿透清群",
+      "sets": [
+        "gun"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 149,
+        "damage": 9,
+        "cooldown_frames": 60,
+        "crit_chance": 0.03,
+        "range": 350,
+        "scaling": [
+          "ranged_damagex1"
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "激光重炮版",
+      "changes": [
+        {
+          "id": "weapon_laser_gun",
+          "zh": "激光枪",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把双管霰弹枪"
+        }
+      ],
+      "note": "激光枪 4 级 100 伤 × 6 倍远程缩放、1.25 秒一发，打 Boss 更稳；清小怪仍靠 SMG。Botato CLI 记录的 20/20 修正版实战就使用了激光枪 + 双管霰弹枪 + 手枪 + 幽魂节杖（跨家族仅作参考，训练时仍建议纯枪械）"
+    },
+    {
+      "name": "重型机枪版",
+      "changes": [
+        {
+          "id": "weapon_minigun",
+          "zh": "加特林机枪",
+          "tier": 4,
+          "count": 1,
+          "role": "替换 1 把双管霰弹枪",
+          "note": "heavy+gun，2 级冷却 0.05 秒；4 级 5 伤 × 0.75 远程"
+        }
+      ],
+      "note": "机枪吃双套装：4 枪械 + 4 重型 = +30 范围 +15% 伤害；但 3 级才出现，成型偏晚"
+    },
+    {
+      "name": "链枪极限版",
+      "changes": [
+        {
+          "id": "weapon_chain_gun",
+          "zh": "链枪",
+          "tier": 4,
+          "count": 1,
+          "role": "替换 1 把双管霰弹枪",
+          "note": "传奇+枪械，2 伤 × 远程+工程 双 1.0 缩放；会占传奇套装名额"
+        }
+      ],
+      "note": "只有在工程/远程都高且只带 1 把传奇时考虑；不要为它硬转工程"
+    }
+  ],
+  "item_priorities": [
+    {
+      "priority": "S",
+      "label": "核心（看到就优先拿）",
+      "items": [
+        {
+          "id": "item_heavy_bullets",
+          "zh": "重型子弹",
+          "tier": 4,
+          "price": 100,
+          "stats": [
+            "+5 Ranged Damage",
+            "+10 % Damage",
+            "+10 Range",
+            "-5 % Attack Speed",
+            "-5 % Crit Chance"
+          ],
+          "why": "+5 远程、+10% 伤害，SMG 海最高收益的增伤件（-5% 攻速和暴击对弹幕影响小）"
+        },
+        {
+          "id": "item_bandana",
+          "zh": "头巾",
+          "tier": 3,
+          "price": 75,
+          "stats": [
+            "Projectiles pierce through 1 additional target",
+            "-10 % Damage"
+          ],
+          "why": "弹丸额外穿透 1 个目标；成排敌人收益极高（-10% 伤害可接受）"
+        },
+        {
+          "id": "item_ricochet",
+          "zh": "跳弹",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "Your projectiles gain +1 bounce",
+            "-25 % Damage"
+          ],
+          "why": "弹丸 +1 弹跳，清群质变；SMG 出弹多触发频繁"
+        },
+        {
+          "id": "item_baby_with_a_beard",
+          "zh": "长胡子的婴儿",
+          "tier": 3,
+          "price": 100,
+          "stats": [
+            "One bullet dealing 1 (+100%) damage is fired from an enemy corpse when they die",
+            "-50 Range"
+          ],
+          "why": "击杀敌人尸体再射 1 发 100% 伤害子弹；SMG 高频击杀等于追加一轮弹幕（-50 范围由枪械套装补）"
+        },
+        {
+          "id": "item_cape",
+          "zh": "斗篷",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "+5 % Life Steal",
+            "+20 % Dodge",
+            "-2 Melee Damage",
+            "-2 Ranged Damage",
+            "-2 Elemental Damage"
+          ],
+          "why": "+5% 吸血 +20% 闪避，站桩吸血流核心（会扣 2 点近/远/元素，可接受）"
+        },
+        {
+          "id": "item_stone_skin",
+          "zh": "石头皮肤",
+          "tier": 3,
+          "price": 85,
+          "stats": [
+            "+1 Max HP for every permanent 1 Armor you have",
+            "-6 % Attack Speed"
+          ],
+          "why": "每 1 点永久护甲 +1 最大生命，护甲流绑定核心（-6% 攻速）"
+        },
+        {
+          "id": "item_mouse",
+          "zh": "老鼠",
+          "tier": 3,
+          "price": 55,
+          "stats": [
+            "+5 % Life Steal",
+            "+10% Enemies",
+            "-5 Harvesting"
+          ],
+          "why": "+5% 吸血，直接提高续航；代价 -5 收获在收获封顶后可忽略"
+        },
+        {
+          "id": "item_leather_vest",
+          "zh": "皮革背心",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+2 Armor",
+            "+6 % Dodge",
+            "-3 Max HP"
+          ],
+          "why": "+2 护甲 +6% 闪避，低费防装"
+        }
+      ]
+    },
+    {
+      "priority": "A",
+      "label": "高价值（看格子拿）",
+      "items": [
+        {
+          "id": "item_sharp_bullet",
+          "zh": "尖头子弹",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "Projectiles pierce through 1 additional target",
+            "-20% Piercing Damage",
+            "-5 % Damage",
+            "-3 Knockback"
+          ],
+          "why": "穿透 +1 并带来 -20% 穿透伤害；配合头巾/跳弹清排"
+        },
+        {
+          "id": "item_pumpkin",
+          "zh": "南瓜",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+15% Piercing Damage. Can't go above base damage",
+            "-2 % Damage"
+          ],
+          "why": "+15% 穿透伤害，与穿透/跳弹流绑定（-2% 伤害）"
+        },
+        {
+          "id": "item_small_magazine",
+          "zh": "小型弹匣",
+          "tier": 2,
+          "price": 60,
+          "stats": [
+            "+2 Ranged Damage",
+            "+10 % Attack Speed",
+            "-6 % Damage"
+          ],
+          "why": "+2 远程 +10% 攻速，几乎无损（-6% 伤害）"
+        },
+        {
+          "id": "item_scope",
+          "zh": "瞄准镜",
+          "tier": 2,
+          "price": 48,
+          "stats": [
+            "+2 Ranged Damage",
+            "+25 Range",
+            "-7 % Attack Speed"
+          ],
+          "why": "+2 远程 +25 范围，拉高枪械射程（-7% 攻速）"
+        },
+        {
+          "id": "item_lens",
+          "zh": "镜片",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+1 Ranged Damage",
+            "-5 Range"
+          ],
+          "why": "+1 远程，前期便宜补伤害（-5 范围可忽略）"
+        },
+        {
+          "id": "item_coffee",
+          "zh": "咖啡",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+10 % Attack Speed",
+            "-2 % Damage"
+          ],
+          "why": "+10% 攻速，SMG 直接增伤（-2% 伤害）"
+        },
+        {
+          "id": "item_fertilizer",
+          "zh": "肥料",
+          "tier": 1,
+          "price": 15,
+          "stats": [
+            "+8 Harvesting",
+            "-1 Melee Damage"
+          ],
+          "why": "前期 +8 收获 -1 近战；收获 21–40 阶段的低成本经济件"
+        },
+        {
+          "id": "item_bag",
+          "zh": "背包",
+          "tier": 1,
+          "price": 15,
+          "stats": [
+            "+15 materials when you pick up a crate",
+            "-1 % Speed"
+          ],
+          "why": "捡箱子 +15 材料；前期雪球"
+        },
+        {
+          "id": "item_tree",
+          "zh": "树木",
+          "tier": 1,
+          "price": 15,
+          "stats": [
+            "More trees spawn"
+          ],
+          "why": "更多树 = 更多材料；与回收装置/箱子流配合"
+        },
+        {
+          "id": "item_scar",
+          "zh": "疤痕",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "+20 % XP Gain",
+            "-8 Range"
+          ],
+          "why": "+20% 经验 -8 范围；前期升级更快，枪械 6 件后范围不缺"
+        },
+        {
+          "id": "item_little_frog",
+          "zh": "小青蛙",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+20% pickup range",
+            "+10 Harvesting",
+            "-3 % Dodge"
+          ],
+          "why": "+10 收获 +20% 拾取，前期经济（-3% 闪避）"
+        },
+        {
+          "id": "item_metal_plate",
+          "zh": "金属板",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+2 Armor",
+            "-3 % Damage"
+          ],
+          "why": "+2 护甲，后期补防（-3% 伤害）"
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "label": "可选 / 情境",
+      "items": [
+        {
+          "id": "item_weird_food",
+          "zh": "奇怪的食物",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+2 HP recovered from consumables",
+            "-2 % Dodge"
+          ],
+          "why": "+2 消耗品回血，容错（-2% 闪避）"
+        },
+        {
+          "id": "item_tentacle",
+          "zh": "触手",
+          "tier": 2,
+          "price": 35,
+          "stats": [
+            "+3 % Crit Chance",
+            "+20% chance to heal 1 HP when killing an enemy with a critical hit"
+          ],
+          "why": "+3% 暴击，暴击击杀 20% 回 1 血"
+        },
+        {
+          "id": "item_recycling_machine",
+          "zh": "回收装置",
+          "tier": 2,
+          "price": 35,
+          "stats": [
+            "Gain 35% more materials from recycling items"
+          ],
+          "why": "回收多 35% 材料，滚雪球经济"
+        },
+        {
+          "id": "item_coupon",
+          "zh": "优惠券",
+          "tier": 1,
+          "price": 15,
+          "stats": [
+            "-5 % Items Price"
+          ],
+          "why": "道具 -5% 价格，经济向"
+        },
+        {
+          "id": "item_medal",
+          "zh": "勋章",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+3 Max HP",
+            "+3 % Damage",
+            "+1 Armor",
+            "+3 % Speed",
+            "-4 % Crit Chance"
+          ],
+          "why": "+3 最大生命 +3% 伤害 +1 护甲 +3% 速度（-4% 暴击）"
+        },
+        {
+          "id": "item_lucky_charm",
+          "zh": "护身符",
+          "tier": 3,
+          "price": 75,
+          "stats": [
+            "+30 Luck",
+            "-2 Melee Damage",
+            "-1 Ranged Damage"
+          ],
+          "why": "+30 幸运，增加水果/掉落（-2 近战 -1 远程）"
+        }
+      ]
+    }
+  ],
+  "avoid_items": [
+    {
+      "id": "item_mastery",
+      "zh": "精湛技艺",
+      "tier": 2,
+      "price": 55,
+      "stats": [
+        "+6 Melee Damage",
+        "-3 Ranged Damage"
+      ],
+      "why": "+6 近战 -3 远程，直接扣主输出属性"
+    },
+    {
+      "id": "item_fuel_tank",
+      "zh": "燃料箱",
+      "tier": 2,
+      "price": 45,
+      "stats": [
+        "+4 Elemental Damage",
+        "-1 Melee Damage",
+        "-1 Ranged Damage"
+      ],
+      "why": "+4 元素但扣 1 近战/远程，纯枪械流吃不到元素收益"
+    },
+    {
+      "id": "item_gnome",
+      "zh": "地精",
+      "tier": 4,
+      "price": 100,
+      "stats": [
+        "+10 Melee Damage",
+        "+10 Elemental Damage",
+        "-20 Range",
+        "-20% pickup range"
+      ],
+      "why": "+10 近战 +10 元素但 -20 范围，枪械射程优势被砍"
+    },
+    {
+      "id": "item_pocket_factory",
+      "zh": "口袋工厂",
+      "tier": 2,
+      "price": 75,
+      "stats": [
+        "+2 Engineering",
+        "Killing a tree spawns a turret"
+      ],
+      "why": "工程向道具，对枪械流几乎零收益（除非改打工程）"
+    },
+    {
+      "id": "item_book",
+      "zh": "书本",
+      "tier": 1,
+      "price": 15,
+      "stats": [
+        "+2 Engineering",
+        "+1 Elemental Damage",
+        "-1 Luck"
+      ],
+      "why": "+2 工程 +1 元素 -1 幸运，偏元素/工程"
+    },
+    {
+      "id": "item_wolf_helmet",
+      "zh": "野狼头盔",
+      "tier": 4,
+      "price": 90,
+      "stats": [
+        "+10 Elemental Damage",
+        "+20 Luck",
+        "-5 Engineering"
+      ],
+      "why": "+10 元素 +20 幸运 -5 工程，对枪械输出无帮助"
+    }
+  ],
+  "shop_rules": [
+    "1–8 波：看到收获件（肥料/背包/树木/疤痕/小青蛙）可买，把收获推到 21–40；同一时间只买远程枪械武器，别让武器栏出现近战/元素占格。",
+    "无利息机制：每波尽量把材料换成即时战力；刷新只留给“差 1 把同款合成”或第 10 波后找重型子弹/头巾/跳弹，别每波刷空。",
+    "武器栏 6 格：优先把 2 把同款同阶合到高阶，而不是塞第 7 种不同武器；至少保持 5 件枪械吃满 +40–50 范围。",
+    "13 波后开始把收获权重清零，转补护甲 10+、最大生命 80–100、闪避/吸血；第 19–20 波 Boss 前保留银质子弹/高暴击。"
+  ],
+  "sources": [
+    {
+      "title": "Brotato Builds – Well Rounded Beginner's SMG 配装与核心道具",
+      "url": "https://brotato-builds.com/build/Well-Rounded/5d5fc70e-caf1-4441-adf3-4fb35de85cde"
+    },
+    {
+      "title": "GamerJournalist – Best Build for Well Rounded（5×SMG + 1×Shredder）",
+      "url": "https://gamerjournalist.com/best-build-for-well-rounded-in-brotato/"
+    },
+    {
+      "title": "Brotato Builds – Well Rounded 页面",
+      "url": "https://brotato-builds.com/builds/Well-Rounded"
+    },
+    {
+      "title": "Botato – Well Rounded build plan / shop logic（GitHub）",
+      "url": "https://github.com/boardengineer/botato"
+    },
+    {
+      "title": "JustGameGuides – Weapon Classes and Set Bonuses",
+      "url": "https://justgameguides.com/game/brotato/weapon-classes"
+    }
+  ]
+}

@@ -1,0 +1,760 @@
+{
+  "schema_version": 1,
+  "id": "engineering_turret",
+  "name": "工程炮塔（扳手 + 部署物）",
+  "character": "character_well_rounded",
+  "character_zh": "全能者",
+  "archetype": "engineering",
+  "tags": [
+    "工程",
+    "工具",
+    "炮塔",
+    "地雷",
+    "稳健"
+  ],
+  "difficulty": "容易",
+  "summary": "扳手每次攻击部署自动炮塔（伤害吃工程），螺丝刀埋地雷；再叠加炮塔/地雷类道具形成自动火力网。属性只堆工程、护甲、生命再生和最大生命——不要点近战/远程/攻速/伤害%。工具 6 件 +5 工程。",
+  "core_idea": "本机 1.2.0.6 里扳手本体吃近战，但它召出的炮塔吃工程；螺丝刀、锥子、战锤、撬棍本体兼吃工程。工程道具（炮塔、激光炮塔、爆炸炮塔、医疗炮塔、燃烧炮塔、口袋工厂、一本书等）提供大量自动输出/治疗，所以正确路线是“多拿扳手少拿螺丝刀”、护甲+再生优先。全局伤害%与攻速对部署物无效或低效（结构攻速由 improved_tools/clockwork_wasp 提供），不要被玻璃大炮/灰烬类道具骗。",
+  "stat_priorities": [
+    {
+      "stat": "stat_engineering",
+      "label": "工程",
+      "priority": 1,
+      "phase": "全程",
+      "target": "主属性，越高越好",
+      "note": "放大所有炮塔/地雷伤害，也放大螺丝刀/锥子/战锤本体"
+    },
+    {
+      "stat": "stat_armor",
+      "label": "护甲",
+      "priority": 2,
+      "phase": "前期起",
+      "target": "10–15+",
+      "note": "近战位扳手贴怪，护甲最稳"
+    },
+    {
+      "stat": "stat_hp_regeneration",
+      "label": "生命再生",
+      "priority": 3,
+      "phase": "前期起",
+      "target": "10–20",
+      "note": "无需吸血的稳定回复"
+    },
+    {
+      "stat": "stat_max_hp",
+      "label": "最大生命",
+      "priority": 4,
+      "phase": "中期",
+      "target": "80–120",
+      "note": "配合护甲"
+    },
+    {
+      "stat": "stat_speed",
+      "label": "移速",
+      "priority": 5,
+      "phase": "全程",
+      "target": "15%+",
+      "note": "捡材料/走位，全能者自带 +5%"
+    },
+    {
+      "stat": "stat_harvesting",
+      "label": "收获",
+      "priority": 6,
+      "phase": "前 6 波",
+      "target": "20–30",
+      "note": "前期靠工程装便宜，收获补经济"
+    },
+    {
+      "stat": "stat_luck",
+      "label": "幸运",
+      "priority": 7,
+      "phase": "中期",
+      "target": "随缘",
+      "note": "金属探测器/掉落"
+    }
+  ],
+  "stat_notes": [
+    "不要主动堆：stat_melee_damage、stat_ranged_damage、stat_elemental_damage、stat_percent_damage、stat_attack_speed、stat_crit_chance（除非配合“结构可暴击”的 item_pile_of_books）"
+  ],
+  "sets": [
+    {
+      "set": "set_tool",
+      "name": "工具 / Tool",
+      "target_count": 6,
+      "bonus_at_target": "6 件：+5 工程",
+      "ladder": "2/3/4/5/6 件：+1/+2/+3/+4/+5 工程",
+      "note": "扳手/螺丝刀/撬棍/锥子/战锤/电锯均带工具；6 件工具同时再加工程"
+    }
+  ],
+  "weapon_progression": [
+    {
+      "phase": "开局（1–3 波）",
+      "weapons": [
+        {
+          "id": "weapon_wrench",
+          "zh": "扳手",
+          "tier": 1,
+          "count": 1,
+          "role": "核心，部署炮塔",
+          "note": "起手首选；没有则 screwdriver 过渡"
+        }
+      ],
+      "note": "攻略建议多拿扳手、少拿螺丝刀：螺丝刀地雷数量多但单发低，1–2 把即可"
+    },
+    {
+      "phase": "前期（4–8 波）",
+      "weapons": [
+        {
+          "id": "weapon_wrench",
+          "zh": "扳手",
+          "tier": 2,
+          "count": 2,
+          "role": "核心"
+        },
+        {
+          "id": "weapon_screwdriver",
+          "zh": "螺丝刀",
+          "tier": 2,
+          "count": 1,
+          "role": "地雷清小怪"
+        }
+      ],
+      "note": "同款扳手优先合并；开始买地雷/炮塔道具"
+    },
+    {
+      "phase": "中期（9–14 波）",
+      "weapons": [
+        {
+          "id": "weapon_wrench",
+          "zh": "扳手",
+          "tier": 3,
+          "count": 4,
+          "role": "核心"
+        },
+        {
+          "id": "weapon_screwdriver",
+          "zh": "螺丝刀",
+          "tier": 3,
+          "count": 1,
+          "role": "地雷"
+        },
+        {
+          "id": "weapon_crowbar",
+          "zh": "撬棍",
+          "tier": 2,
+          "count": 1,
+          "role": "可选过渡",
+          "note": "0.8 工程缩放"
+        }
+      ],
+      "note": "凑 4–6 件工具；工程装（口袋工厂/炮塔/改进工具）比武器升级更优先"
+    },
+    {
+      "phase": "后期（15–20 波）",
+      "weapons": [
+        {
+          "id": "weapon_wrench",
+          "zh": "扳手",
+          "tier": 4,
+          "count": 4,
+          "role": "核心"
+        },
+        {
+          "id": "weapon_war_hammer",
+          "zh": "战锤",
+          "tier": 4,
+          "count": 1,
+          "role": "近战爆发",
+          "note": "200 伤 × 近战/工程 双 2.0 缩放"
+        },
+        {
+          "id": "weapon_chainsaw",
+          "zh": "电锯",
+          "tier": 4,
+          "count": 1,
+          "role": "持续近战",
+          "note": "吃近战/工程/吸血 三重 1.0 缩放"
+        }
+      ],
+      "note": "扳手×4 + 战锤 + 电锯 = 工具 6 件 +5 工程；若战锤/电锯不来，就 4 扳手 + 2 螺丝刀"
+    }
+  ],
+  "final_loadout": [
+    {
+      "id": "weapon_wrench",
+      "zh": "扳手",
+      "tier": 4,
+      "count": 4,
+      "role": "核心，持续部署炮塔",
+      "sets": [
+        "tool"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 149,
+        "damage": 24,
+        "cooldown_frames": 54,
+        "crit_chance": 0.03,
+        "range": 175,
+        "scaling": [
+          "melee_damagex1"
+        ]
+      }
+    },
+    {
+      "id": "weapon_war_hammer",
+      "zh": "战锤",
+      "tier": 4,
+      "count": 1,
+      "role": "近战高爆发（工具/钝器）",
+      "sets": [
+        "tool",
+        "blunt"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 255,
+        "damage": 200,
+        "cooldown_frames": 80,
+        "crit_chance": 0.03,
+        "range": 200,
+        "scaling": [
+          "melee_damagex2",
+          "engineeringx2"
+        ]
+      }
+    },
+    {
+      "id": "weapon_chainsaw",
+      "zh": "电锯",
+      "tier": 4,
+      "count": 1,
+      "role": "高频近战（工具/刀刃）",
+      "sets": [
+        "blade",
+        "tool"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 242,
+        "damage": 20,
+        "cooldown_frames": 2,
+        "crit_chance": 0.03,
+        "range": 200,
+        "scaling": [
+          "melee_damagex1",
+          "engineeringx1",
+          "lifestealx1"
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "纯扳手海",
+      "changes": [
+        {
+          "id": "weapon_wrench",
+          "zh": "扳手",
+          "tier": 4,
+          "count": 6,
+          "role": "6 把扳手"
+        }
+      ],
+      "note": "6 扳手 = 工具 6 件 +5 工程，最纯粹，不需要近战/攻速装备；但需要更多同款合成"
+    },
+    {
+      "name": "扳手+螺丝刀",
+      "changes": [
+        {
+          "id": "weapon_wrench",
+          "zh": "扳手",
+          "tier": 4,
+          "count": 4,
+          "role": "核心"
+        },
+        {
+          "id": "weapon_screwdriver",
+          "zh": "螺丝刀",
+          "tier": 4,
+          "count": 2,
+          "role": "地雷"
+        }
+      ],
+      "note": "螺丝刀 1 级 0.52 秒埋雷、吃 0.5 近战+0.5 工程；4+2 更易成型"
+    },
+    {
+      "name": "锥子/撬棍过渡版",
+      "changes": [
+        {
+          "id": "weapon_awl",
+          "zh": "锥子",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 战锤/电锯"
+        }
+      ],
+      "note": "锥子 0.38 秒一击、吃近战+工程双缩放；前期工具不够 6 时好用"
+    }
+  ],
+  "item_priorities": [
+    {
+      "priority": "S",
+      "label": "核心",
+      "items": [
+        {
+          "id": "item_pocket_factory",
+          "zh": "口袋工厂",
+          "tier": 2,
+          "price": 75,
+          "stats": [
+            "+2 Engineering",
+            "Killing a tree spawns a turret"
+          ],
+          "why": "+2 工程；击杀树木生成炮塔——配合伐木工衬衫/高攻速或电锯秒树"
+        },
+        {
+          "id": "item_pile_of_books",
+          "zh": "一堆书",
+          "tier": 2,
+          "price": 60,
+          "stats": [
+            "Your structures can crit",
+            "+5 % Crit Chance",
+            "+3 Engineering"
+          ],
+          "why": "结构可以暴击 +5% 暴击率 +3 工程，工程流质变件"
+        },
+        {
+          "id": "item_improved_tools",
+          "zh": "改进工具",
+          "tier": 3,
+          "price": 70,
+          "stats": [
+            "+10 % Attack Speed",
+            "Increases the attack speed of your structures by 0% (50%)"
+          ],
+          "why": "+10% 攻速；提高结构攻速（随工程成长），部署物输出核心"
+        },
+        {
+          "id": "item_toolbox",
+          "zh": "工具箱",
+          "tier": 3,
+          "price": 55,
+          "stats": [
+            "+6 Engineering",
+            "-8 % Attack Speed"
+          ],
+          "why": "+6 工程（-8% 攻速，对部署物无影响）"
+        },
+        {
+          "id": "item_exoskeleton",
+          "zh": "外骨骼",
+          "tier": 4,
+          "price": 90,
+          "stats": [
+            "+3 Armor",
+            "+5 % Crit Chance",
+            "+5 Engineering",
+            "+5 % Speed",
+            "-2 HP Regeneration",
+            "-2 % Life Steal"
+          ],
+          "why": "+3 护甲 +5 工程 +5% 速度（-2 再生/吸血，靠其它回复补）"
+        },
+        {
+          "id": "item_diploma",
+          "zh": "执照",
+          "tier": 4,
+          "price": 90,
+          "stats": [
+            "+10 Engineering",
+            "+50 % XP Gain",
+            "-3 Max HP"
+          ],
+          "why": "+10 工程 +50% 经验（-3 最大生命）"
+        },
+        {
+          "id": "item_cog",
+          "zh": "齿轮",
+          "tier": 2,
+          "price": 35,
+          "stats": [
+            "+4 Engineering",
+            "+1 Knockback",
+            "-4 % Damage"
+          ],
+          "why": "+4 工程 +1 击退（-4% 伤害，无影响）"
+        },
+        {
+          "id": "item_nail",
+          "zh": "钉子",
+          "tier": 3,
+          "price": 65,
+          "stats": [
+            "+5 Engineering",
+            "Weapon damage additionally scales with 20% Engineering",
+            "-2 Ranged Damage"
+          ],
+          "why": "+5 工程；武器伤害额外吃 20% 工程缩放（-2 远程）"
+        },
+        {
+          "id": "item_duct_tape",
+          "zh": "胶带",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+1 Armor",
+            "+1 Engineering",
+            "-2 Max HP"
+          ],
+          "why": "+1 护甲 +1 工程（-2 最大生命）"
+        },
+        {
+          "id": "item_clockwork_wasp",
+          "zh": "机械黄蜂",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+10 % Structure attack speed",
+            "+5 % Speed"
+          ],
+          "why": "+10% 结构攻速 +5% 速度"
+        }
+      ]
+    },
+    {
+      "priority": "A",
+      "label": "高价值",
+      "items": [
+        {
+          "id": "item_turret",
+          "zh": "炮塔",
+          "tier": 1,
+          "price": 13,
+          "stats": [
+            "Spawns a turret that shoots bullets dealing 10 (+80%) damage"
+          ],
+          "why": "炮塔：子弹 10（+80% 工程），白装即可叠"
+        },
+        {
+          "id": "item_turret_laser",
+          "zh": "激光炮塔",
+          "tier": 3,
+          "price": 65,
+          "stats": [
+            "Spawns a turret that shoots piercing bullets dealing 20 (+125%) damage"
+          ],
+          "why": "激光炮塔：穿透子弹 20（+125% 工程）"
+        },
+        {
+          "id": "item_turret_rocket",
+          "zh": "爆炸炮塔",
+          "tier": 4,
+          "price": 80,
+          "stats": [
+            "Spawns a turret that shoots explosive bullets dealing 25 (+150%) damage in an area"
+          ],
+          "why": "爆炸炮塔：范围子弹 25（+150% 工程），清群核心"
+        },
+        {
+          "id": "item_turret_flame",
+          "zh": "燃烧炮塔",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "Spawns a turret that shoots flames dealing 8x5 (+33%) burning damage"
+          ],
+          "why": "燃烧炮塔：喷火 8x5（+33% 工程）燃烧"
+        },
+        {
+          "id": "item_turret_healing",
+          "zh": "医疗炮塔",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "Spawns a medical turret that shoots bullets healing 3 (+5%) HP"
+          ],
+          "why": "医疗炮塔：回血 3（+5% 工程），提供续航"
+        },
+        {
+          "id": "item_bleeding_turret",
+          "zh": "流血炮塔",
+          "tier": 1,
+          "price": 16,
+          "stats": [
+            "Spawns a turret that shoots bullets dealing 1 (+80%) damage. Enemies hit take 10% more damage for 5 seconds (max 30%)."
+          ],
+          "why": "流血炮塔：命中使敌人受伤 +10%（最多 30%）"
+        },
+        {
+          "id": "item_landmines",
+          "zh": "地雷",
+          "tier": 1,
+          "price": 13,
+          "stats": [
+            "A landmine spawns every 12 seconds dealing 10 (+100%) damage in an area"
+          ],
+          "why": "每 12 秒一颗地雷：10（+100% 工程）范围伤害"
+        },
+        {
+          "id": "item_tyler",
+          "zh": "泰勒",
+          "tier": 2,
+          "price": 62,
+          "stats": [
+            "Spawns a little guy that slowly shoots 10 piercing lightning projectiles around him for 12 (+90%+90%) damage each"
+          ],
+          "why": "每 12 秒发射 10 道穿透闪电 12（+90%+90% 工程/伤害缩放）"
+        },
+        {
+          "id": "item_metal_detector",
+          "zh": "金属探测器",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+5% chance to double the value of picked up materials",
+            "+6 Luck",
+            "+2 Engineering",
+            "-5 % Damage"
+          ],
+          "why": "+5% 双倍材料 +6 幸运 +2 工程（-5% 伤害）"
+        },
+        {
+          "id": "item_metal_plate",
+          "zh": "金属板",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+2 Armor",
+            "-3 % Damage"
+          ],
+          "why": "+2 护甲（-3% 伤害）"
+        },
+        {
+          "id": "item_leather_vest",
+          "zh": "皮革背心",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+2 Armor",
+            "+6 % Dodge",
+            "-3 Max HP"
+          ],
+          "why": "+2 护甲 +6% 闪避（-3 最大生命）"
+        },
+        {
+          "id": "item_plant",
+          "zh": "植物",
+          "tier": 1,
+          "price": 15,
+          "stats": [
+            "+3 HP Regeneration",
+            "-1 % Life Steal"
+          ],
+          "why": "+3 生命再生（-1% 吸血）"
+        },
+        {
+          "id": "item_alien_magic",
+          "zh": "外星魔法",
+          "tier": 3,
+          "price": 85,
+          "stats": [
+            "+8 Max HP",
+            "+3 HP Regeneration",
+            "-8 Luck"
+          ],
+          "why": "+8 最大生命 +3 生命再生（-8 幸运）"
+        },
+        {
+          "id": "item_tardigrade",
+          "zh": "水熊虫",
+          "tier": 3,
+          "price": 50,
+          "stats": [
+            "Nullifies the damage of one hit taken every wave"
+          ],
+          "why": "每波免疫一次伤害，19–20 波防暴毙"
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "label": "可选 / 情境",
+      "items": [
+        {
+          "id": "item_lighthouse",
+          "zh": "灯塔",
+          "tier": 3,
+          "price": 80,
+          "stats": [
+            "+20 Engineering",
+            "-1 Engineering for every 1 Structure you have",
+            "In Nightmare difficulty, fog visibility increases by 100%"
+          ],
+          "why": "+20 工程，但每个结构 -1 工程；结构多时先算净收益（20 - 结构数）再拿"
+        },
+        {
+          "id": "item_reinforced_steel",
+          "zh": "强化钢",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+2 Ranged Damage",
+            "+3 Engineering",
+            "-3 % Speed"
+          ],
+          "why": "+2 远程 +3 工程（-3% 速度），工程有用远程浪费"
+        },
+        {
+          "id": "item_coupon",
+          "zh": "优惠券",
+          "tier": 1,
+          "price": 15,
+          "stats": [
+            "-5 % Items Price"
+          ],
+          "why": "道具 -5% 价格，经济向"
+        },
+        {
+          "id": "item_medal",
+          "zh": "勋章",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+3 Max HP",
+            "+3 % Damage",
+            "+1 Armor",
+            "+3 % Speed",
+            "-4 % Crit Chance"
+          ],
+          "why": "+3 最大生命 +3% 伤害 +1 护甲 +3% 速度（-4% 暴击）"
+        },
+        {
+          "id": "item_recycling_machine",
+          "zh": "回收装置",
+          "tier": 2,
+          "price": 35,
+          "stats": [
+            "Gain 35% more materials from recycling items"
+          ],
+          "why": "回收多 35% 材料"
+        },
+        {
+          "id": "item_whetstone",
+          "zh": "磨刀石",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+4 % Life Steal",
+            "-3 Knockback"
+          ],
+          "why": "+4% 吸血（-3 击退），若拿电锯可补续航"
+        }
+      ]
+    }
+  ],
+  "avoid_items": [
+    {
+      "id": "item_glass_cannon",
+      "zh": "玻璃大炮",
+      "tier": 3,
+      "price": 75,
+      "stats": [
+        "+25 % Damage",
+        "-3 Armor"
+      ],
+      "why": "+25% 伤害 -3 护甲：伤害%不放大部署物，纯负收益"
+    },
+    {
+      "id": "item_focus",
+      "zh": "焦点",
+      "tier": 4,
+      "price": 110,
+      "stats": [
+        "+30 % Damage",
+        "-3 % Attack Speed for every different weapon you have"
+      ],
+      "why": "+30% 伤害但按不同武器扣攻速：同样浪费伤害%"
+    },
+    {
+      "id": "item_heavy_bullets",
+      "zh": "重型子弹",
+      "tier": 4,
+      "price": 100,
+      "stats": [
+        "+5 Ranged Damage",
+        "+10 % Damage",
+        "+10 Range",
+        "-5 % Attack Speed",
+        "-5 % Crit Chance"
+      ],
+      "why": "远程向，工程流无收益"
+    },
+    {
+      "id": "item_mastery",
+      "zh": "精湛技艺",
+      "tier": 2,
+      "price": 55,
+      "stats": [
+        "+6 Melee Damage",
+        "-3 Ranged Damage"
+      ],
+      "why": "+6 近战 -3 远程：近战%对炮塔无效，扳手本体收益也有限"
+    },
+    {
+      "id": "item_spider",
+      "zh": "蜘蛛",
+      "tier": 4,
+      "price": 110,
+      "stats": [
+        "+12 % Damage",
+        "+6 % Attack Speed for every different weapon you have",
+        "-3 % Dodge",
+        "-5 Harvesting"
+      ],
+      "why": "+12% 伤害 +6% 攻速每武器，但部署物不吃这些且 -3 闪避 -5 收获"
+    },
+    {
+      "id": "item_bloody_hand",
+      "zh": "血淋淋的手",
+      "tier": 4,
+      "price": 110,
+      "stats": [
+        "+10 % Life Steal",
+        "+2 % Damage for every 1 % Life Steal you have",
+        "You take 1 damage per second (does not give invulnerability time)"
+      ],
+      "why": "+10% 吸血/吸血转伤害，工程流不堆吸血且每秒自伤"
+    }
+  ],
+  "shop_rules": [
+    "每一波优先抢工程道具：口袋工厂、一堆书、改进工具、工具箱、炮塔/地雷类；武器只买扳手（和 1–2 把螺丝刀）。",
+    "护甲/生命再生优先于最大生命；工程到 30–40 后堆护甲 10–15 与再生 10–20。",
+    "前期可拿收获到 20–30 支撑买道具；第 9 波后停手，钱全部换成工程/防御。",
+    "刷新只用于找口袋工厂/一堆书/改进工具/扳手同款；不要为“伤害/攻速/暴击”刷存。",
+    "第 15 波后确认结构数再决定是否拿灯塔（+20 工程 -每个结构 1 工程）；结构少于 5 个才划算。"
+  ],
+  "sources": [
+    {
+      "title": "Brotato Build – Engineering Structures 指南",
+      "url": "https://brotato.build/en/guides/engineering-structures/"
+    },
+    {
+      "title": "Brotato Builds – Engineer 配装（Pocket Factory / Landmines / Improved Tools）",
+      "url": "https://brotato-builds.com/builds/Engineer"
+    },
+    {
+      "title": "游侠网 – 土豆兄弟工程师玩法攻略",
+      "url": "https://gl.ali213.net/html/2022-10/930683.html"
+    },
+    {
+      "title": "本地《全能者构筑指南》– 工程与工具说明",
+      "url": "D:\\game\\角色档案\\全能者\\构筑指南.md"
+    },
+    {
+      "title": "JustGameGuides – Weapon Classes and Set Bonuses",
+      "url": "https://justgameguides.com/game/brotato/weapon-classes"
+    }
+  ]
+}

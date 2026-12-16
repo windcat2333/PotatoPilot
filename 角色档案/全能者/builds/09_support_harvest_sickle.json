@@ -1,0 +1,732 @@
+{
+  "schema_version": 1,
+  "id": "support_harvest_sickle",
+  "name": "收获镰刀（辅助经济流）",
+  "character": "character_well_rounded",
+  "character_zh": "全能者",
+  "archetype": "melee",
+  "tags": [
+    "近战",
+    "辅助",
+    "收获",
+    "经济",
+    "滚雪球"
+  ],
+  "difficulty": "中等（前期清怪弱）",
+  "summary": "镰刀按 80% 近战 + 10–25% 收获缩放，把收获同时变成材料和伤害；辅助 6 件 +25 收获，全能者自带 +8 收获。王冠每波结束收获额外复利 +8%，献血/拖拉机各 +40 收获；靠水果/花园+额外胃补续航，把经济优势转成中后期攻速与护甲。",
+  "core_idea": "镰刀 4 级：15 伤/0.17 秒（极快），80% 近战 +25% 收获缩放，对 30% 血以下目标 +50% 伤害；但基础伤害低，前期需要修枝剪刀/电击枪/铲子打工。辅助套装每个档次 +5 收获（6 件 +25）；王冠让收获每波额外 +8%（复利），献血+40、拖拉机+40、独轮车+16、礼帽+18。收获越高，材料收入越多且镰刀伤害越高。MetaBrotato 的 Well Rounded Harvesting Machine（2 强拳 + 2 电锯 + 2 船长的剑；土豆/献血/象宝宝）是另一种“经济向全能者”参考。",
+  "stat_priorities": [
+    {
+      "stat": "stat_harvesting",
+      "label": "收获",
+      "priority": 1,
+      "phase": "1–15 波",
+      "target": "80–150+",
+      "note": "既是收入也是镰刀伤害；王冠复利"
+    },
+    {
+      "stat": "stat_melee_damage",
+      "label": "近战伤害",
+      "priority": 2,
+      "phase": "中期起",
+      "target": "随缘堆",
+      "note": "镰刀 80% 近战缩放"
+    },
+    {
+      "stat": "stat_attack_speed",
+      "label": "攻速",
+      "priority": 3,
+      "phase": "中期起",
+      "target": "40%+",
+      "note": "镰刀 0.17 秒极快，攻速乘区高"
+    },
+    {
+      "stat": "stat_max_hp",
+      "label": "最大生命",
+      "priority": 4,
+      "phase": "中期",
+      "target": "80–120",
+      "note": "前期清怪慢容易被压血，靠水果+血量"
+    },
+    {
+      "stat": "stat_armor",
+      "label": "护甲",
+      "priority": 5,
+      "phase": "中后期",
+      "target": "8–12",
+      "note": "贴脸近战"
+    },
+    {
+      "stat": "stat_hp_regeneration",
+      "label": "生命再生",
+      "priority": 6,
+      "phase": "中期",
+      "target": "10–20",
+      "note": "水果/花园+再生续航"
+    },
+    {
+      "stat": "stat_luck",
+      "label": "幸运",
+      "priority": 7,
+      "phase": "中期",
+      "target": "20–40",
+      "note": "水果掉落与宝箱"
+    },
+    {
+      "stat": "stat_speed",
+      "label": "移速",
+      "priority": 8,
+      "phase": "全程",
+      "target": "15%+",
+      "note": "捡材料/水果，全能者 +5%"
+    },
+    {
+      "stat": "stat_lifesteal",
+      "label": "吸血",
+      "priority": 9,
+      "phase": "后期",
+      "target": "5–8%",
+      "note": "可选；会被血蛭/老鼠等扣收获，慎重"
+    }
+  ],
+  "sets": [
+    {
+      "set": "set_support",
+      "name": "辅助 / Support",
+      "target_count": 6,
+      "bonus_at_target": "6 件：+25 收获",
+      "ladder": "2/3/4/5/6 件：+5/+10/+15/+20/+25 收获",
+      "note": "辅助武器：镰刀、修枝剪刀、铲子、登山杖、电击枪、琉特琴、土豆发射器、掌"
+    },
+    {
+      "set": "set_musical",
+      "name": "音乐 / Musical（DLC）",
+      "target_count": 2,
+      "bonus_at_target": "2 件：+5 幸运",
+      "ladder": "2/3/4/5/6 件：+5/+10/+15/+20/+25 幸运",
+      "note": "若带 2 把琉特琴，同时触发音乐套装"
+    }
+  ],
+  "weapon_progression": [
+    {
+      "phase": "开局（1–3 波）",
+      "weapons": [
+        {
+          "id": "weapon_pruner",
+          "zh": "修枝剪刀",
+          "tier": 1,
+          "count": 1,
+          "role": "清怪/花园"
+        },
+        {
+          "id": "weapon_sickle",
+          "zh": "镰刀",
+          "tier": 1,
+          "count": 1,
+          "role": "核心"
+        }
+      ],
+      "note": "起手修枝剪刀或镰刀；修枝剪刀 0.58 秒一击 0.5 近战，召唤花园每 15 秒 1 水果（1 级）；镰刀前期面板低，需要它打工"
+    },
+    {
+      "phase": "前期（4–8 波）",
+      "weapons": [
+        {
+          "id": "weapon_sickle",
+          "zh": "镰刀",
+          "tier": 2,
+          "count": 2,
+          "role": "核心"
+        },
+        {
+          "id": "weapon_pruner",
+          "zh": "修枝剪刀",
+          "tier": 2,
+          "count": 1,
+          "role": "花园/回复"
+        },
+        {
+          "id": "weapon_shovel",
+          "zh": "铲子",
+          "tier": 2,
+          "count": 1,
+          "role": "清怪补位",
+          "note": "吃近战+幸运"
+        }
+      ],
+      "note": "优先凑辅助 3–4 件拿 +10/+15 收获；同时拿肥料/小青蛙/王冠"
+    },
+    {
+      "phase": "中期（9–14 波）",
+      "weapons": [
+        {
+          "id": "weapon_sickle",
+          "zh": "镰刀",
+          "tier": 3,
+          "count": 3,
+          "role": "核心"
+        },
+        {
+          "id": "weapon_taser",
+          "zh": "电击枪",
+          "tier": 3,
+          "count": 1,
+          "role": "减速/辅助"
+        },
+        {
+          "id": "weapon_lute",
+          "zh": "琉特琴",
+          "tier": 3,
+          "count": 1,
+          "role": "辅助+音乐"
+        },
+        {
+          "id": "weapon_pruner",
+          "zh": "修枝剪刀",
+          "tier": 3,
+          "count": 1,
+          "role": "花园"
+        }
+      ],
+      "note": "辅助 6 件 +25 收获成型；开始堆近战/攻速；可留 1 把修枝剪刀产果"
+    },
+    {
+      "phase": "后期（15–20 波）",
+      "weapons": [
+        {
+          "id": "weapon_sickle",
+          "zh": "镰刀",
+          "tier": 4,
+          "count": 4,
+          "role": "核心"
+        },
+        {
+          "id": "weapon_lute",
+          "zh": "琉特琴",
+          "tier": 4,
+          "count": 2,
+          "role": "辅助+幸运"
+        },
+        {
+          "id": "weapon_taser",
+          "zh": "电击枪",
+          "tier": 4,
+          "count": 2,
+          "role": "减速/补输出"
+        }
+      ],
+      "note": "6 辅助 +25 收获；若带 2 琉特琴同时 +5 幸运；把多余资金转攻速/近战/护甲"
+    }
+  ],
+  "final_loadout": [
+    {
+      "id": "weapon_sickle",
+      "zh": "镰刀",
+      "tier": 4,
+      "count": 4,
+      "role": "核心输出（吃收获）",
+      "sets": [
+        "support"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 122,
+        "damage": 15,
+        "cooldown_frames": 10,
+        "crit_chance": 0.03,
+        "range": 125,
+        "scaling": [
+          "melee_damagex0.8",
+          "harvestingx0.25"
+        ]
+      }
+    },
+    {
+      "id": "weapon_lute",
+      "zh": "琉特琴",
+      "tier": 4,
+      "count": 2,
+      "role": "辅助 + 音乐（+25 收获, +5 幸运）",
+      "sets": [
+        "musical",
+        "support"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 122,
+        "damage": 16,
+        "cooldown_frames": 30,
+        "crit_chance": 0.03,
+        "range": 225,
+        "scaling": [
+          "melee_damagex0.5",
+          "luckx0.25"
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "镰刀+电击枪",
+      "changes": [
+        {
+          "id": "weapon_taser",
+          "zh": "电击枪",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把琉特琴"
+        }
+      ],
+      "note": "电击枪 support+fire，减速控场，还是辅助套装；清怪更稳但少了音乐幸运"
+    },
+    {
+      "name": "双修枝剪刀花园版",
+      "changes": [
+        {
+          "id": "weapon_pruner",
+          "zh": "修枝剪刀",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把琉特琴"
+        }
+      ],
+      "note": "2 把修枝剪刀稳定产果，配花园/水果篮/额外胃，续航拉满"
+    },
+    {
+      "name": "全能者收获机 Meta 版",
+      "changes": [
+        {
+          "id": "weapon_power_fist",
+          "zh": "强拳",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把镰刀"
+        },
+        {
+          "id": "weapon_chainsaw",
+          "zh": "电锯",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把镰刀"
+        },
+        {
+          "id": "weapon_captains_sword",
+          "zh": "船长的剑",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把琉特琴"
+        }
+      ],
+      "note": "MetaBrotato Well Rounded Harvesting Machine 原配方：2 强拳 + 2 电锯 + 2 船长的剑；核心道具 土豆/献血/象宝宝；靠高收获经济养近战装"
+    }
+  ],
+  "item_priorities": [
+    {
+      "priority": "S",
+      "label": "核心",
+      "items": [
+        {
+          "id": "item_crown",
+          "zh": "王冠",
+          "tier": 3,
+          "price": 70,
+          "stats": [
+            "Harvesting increases by an additional 8% at the end of a wave"
+          ],
+          "why": "每波结束收获额外 +8% 复利，收获流第一核心"
+        },
+        {
+          "id": "item_blood_donation",
+          "zh": "献血",
+          "tier": 3,
+          "price": 50,
+          "stats": [
+            "+40 Harvesting",
+            "You take 1 damage per second (does not give invulnerability time)"
+          ],
+          "why": "+40 收获；每秒自伤 1，需生命再生/水果兜底"
+        },
+        {
+          "id": "item_tractor",
+          "zh": "拖拉机",
+          "tier": 3,
+          "price": 70,
+          "stats": [
+            "+40 Harvesting",
+            "-8 % Damage"
+          ],
+          "why": "+40 收获（-8% 伤害）"
+        },
+        {
+          "id": "item_wheelbarrow",
+          "zh": "独轮车",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+16 Harvesting",
+            "-1 Armor"
+          ],
+          "why": "+16 收获（-1 护甲）"
+        },
+        {
+          "id": "item_bowler_hat",
+          "zh": "圆顶礼帽",
+          "tier": 3,
+          "price": 75,
+          "stats": [
+            "+15 Luck",
+            "+18 Harvesting",
+            "-5 % Attack Speed",
+            "-3 % Crit Chance"
+          ],
+          "why": "+15 幸运 +18 收获（-5% 攻速 -3% 暴击）"
+        },
+        {
+          "id": "item_wheat",
+          "zh": "小麦",
+          "tier": 3,
+          "price": 85,
+          "stats": [
+            "+4 Melee Damage",
+            "+2 Ranged Damage",
+            "+10 Harvesting",
+            "-2 Elemental Damage"
+          ],
+          "why": "+4 近战 +2 远程 +10 收获（-2 元素）"
+        },
+        {
+          "id": "item_little_frog",
+          "zh": "小青蛙",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+20% pickup range",
+            "+10 Harvesting",
+            "-3 % Dodge"
+          ],
+          "why": "+20% 拾取 +10 收获（-3% 闪避）"
+        },
+        {
+          "id": "item_fertilizer",
+          "zh": "肥料",
+          "tier": 1,
+          "price": 15,
+          "stats": [
+            "+8 Harvesting",
+            "-1 Melee Damage"
+          ],
+          "why": "+8 收获（-1 近战），前期到中期过渡"
+        },
+        {
+          "id": "item_potato",
+          "zh": "土豆",
+          "tier": 4,
+          "price": 95,
+          "stats": [
+            "+3 Max HP",
+            "+2 HP Regeneration",
+            "+1 % Life Steal",
+            "+5 % Damage",
+            "+5 % Attack Speed",
+            "+3 % Speed",
+            "+3 % Dodge",
+            "+1 Armor",
+            "+5 Luck"
+          ],
+          "why": "+3 生命 +2 再生 +1% 吸血 +5% 伤害/攻速 +3% 速度/闪避 +1 护甲 +5 幸运"
+        }
+      ]
+    },
+    {
+      "priority": "A",
+      "label": "高价值",
+      "items": [
+        {
+          "id": "item_garden",
+          "zh": "花园",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "Spawns a garden that creates a fruit every 15 seconds"
+          ],
+          "why": "每 15 秒产 1 水果，配镰刀/修枝剪刀"
+        },
+        {
+          "id": "item_baby_elephant",
+          "zh": "象宝宝",
+          "tier": 1,
+          "price": 22,
+          "stats": [
+            "25% chance to deal 1 (25%) damage to a random enemy when you pick up a material"
+          ],
+          "why": "捡材料 25% 概率对随机敌人 25% 伤害，滚经济和补清怪"
+        },
+        {
+          "id": "item_extra_stomach",
+          "zh": "另一个胃",
+          "tier": 4,
+          "price": 100,
+          "stats": [
+            "+1 Max HP when picking up a consumable while at maximum health (max +8 per wave)"
+          ],
+          "why": "满血吃消耗品 +1 最大生命（本波上限 +8），水果多时强"
+        },
+        {
+          "id": "item_starfish",
+          "zh": "海星",
+          "tier": 3,
+          "price": 75,
+          "stats": [
+            "+20% materials dropped from enemies",
+            "+10 Harvesting",
+            "+15 % Enemy damage"
+          ],
+          "why": "+20% 材料掉落 +10 收获，但敌人伤害 +15% 需算风险"
+        },
+        {
+          "id": "item_fruit_basket",
+          "zh": "果篮",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "Enemies have a higher chance of dropping fruits",
+            "-3 HP Regeneration"
+          ],
+          "why": "敌人掉水果概率更高（-3 生命再生）"
+        },
+        {
+          "id": "item_medal",
+          "zh": "勋章",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+3 Max HP",
+            "+3 % Damage",
+            "+1 Armor",
+            "+3 % Speed",
+            "-4 % Crit Chance"
+          ],
+          "why": "+3 最大生命 +3% 伤害 +1 护甲 +3% 速度（-4% 暴击）"
+        },
+        {
+          "id": "item_exoskeleton",
+          "zh": "外骨骼",
+          "tier": 4,
+          "price": 90,
+          "stats": [
+            "+3 Armor",
+            "+5 % Crit Chance",
+            "+5 Engineering",
+            "+5 % Speed",
+            "-2 HP Regeneration",
+            "-2 % Life Steal"
+          ],
+          "why": "+3 护甲 +5% 暴击 +5 工程 +5% 速度"
+        },
+        {
+          "id": "item_metal_plate",
+          "zh": "金属板",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+2 Armor",
+            "-3 % Damage"
+          ],
+          "why": "+2 护甲（-3% 伤害）"
+        },
+        {
+          "id": "item_alien_magic",
+          "zh": "外星魔法",
+          "tier": 3,
+          "price": 85,
+          "stats": [
+            "+8 Max HP",
+            "+3 HP Regeneration",
+            "-8 Luck"
+          ],
+          "why": "+8 最大生命 +3 生命再生（-8 幸运）"
+        },
+        {
+          "id": "item_gummy_berserker",
+          "zh": "软糖狂战士",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "+5 % Attack Speed",
+            "+25 Range",
+            "-1 Armor"
+          ],
+          "why": "+5% 攻速 +25 范围（-1 护甲）"
+        },
+        {
+          "id": "item_saltwater",
+          "zh": "盐水",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+2 Melee Damage",
+            "+3 % Attack Speed",
+            "+10 % Speed for 3 seconds when you take damage",
+            "-1 Elemental Damage"
+          ],
+          "why": "+2 近战 +3% 攻速（-1 元素）"
+        },
+        {
+          "id": "item_pearl",
+          "zh": "珍珠",
+          "tier": 2,
+          "price": 60,
+          "stats": [
+            "+1 % Damage for every permanent 10 Luck you have",
+            "+3% chance of finding an extra Pearl in a crate"
+          ],
+          "why": "每永久 10 幸运 +1% 伤害；宝箱 3% 多 1 珍珠，幸运流可选"
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "label": "可选 / 情境",
+      "items": [
+        {
+          "id": "item_lucky_charm",
+          "zh": "护身符",
+          "tier": 3,
+          "price": 75,
+          "stats": [
+            "+30 Luck",
+            "-2 Melee Damage",
+            "-1 Ranged Damage"
+          ],
+          "why": "+30 幸运（-2 近战 -1 远程），会扣近战但幸运高收益"
+        },
+        {
+          "id": "item_clover",
+          "zh": "三叶草",
+          "tier": 3,
+          "price": 65,
+          "stats": [
+            "+20 Luck",
+            "+6 % Dodge",
+            "-2 % Life Steal"
+          ],
+          "why": "+20 幸运 +6% 闪避（-2% 吸血）"
+        },
+        {
+          "id": "item_mushroom",
+          "zh": "蘑菇",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "+3 HP Regeneration",
+            "-2 Luck"
+          ],
+          "why": "+3 生命再生（-2 幸运），贫血时补"
+        }
+      ]
+    }
+  ],
+  "avoid_items": [
+    {
+      "id": "item_mouse",
+      "zh": "老鼠",
+      "tier": 3,
+      "price": 55,
+      "stats": [
+        "+5 % Life Steal",
+        "+10% Enemies",
+        "-5 Harvesting"
+      ],
+      "why": "+5% 吸血但 -5 收获，直接扣核心属性且加敌人 10%"
+    },
+    {
+      "id": "item_spider",
+      "zh": "蜘蛛",
+      "tier": 4,
+      "price": 110,
+      "stats": [
+        "+12 % Damage",
+        "+6 % Attack Speed for every different weapon you have",
+        "-3 % Dodge",
+        "-5 Harvesting"
+      ],
+      "why": "+12% 伤害 +6% 攻速但 -5 收获，伤害%对镰刀不如收获"
+    },
+    {
+      "id": "item_blood_leech",
+      "zh": "血蛭",
+      "tier": 2,
+      "price": 45,
+      "stats": [
+        "+2 % Life Steal",
+        "+2 HP Regeneration",
+        "-3 Harvesting"
+      ],
+      "why": "-3 收获虽然只加 2% 吸血/2 再生，性价比低"
+    },
+    {
+      "id": "item_bat",
+      "zh": "蝙蝠",
+      "tier": 1,
+      "price": 20,
+      "stats": [
+        "+2 % Life Steal",
+        "-2 Harvesting"
+      ],
+      "why": "-2 收获换 2% 吸血，收获流不划算"
+    },
+    {
+      "id": "item_heavy_bullets",
+      "zh": "重型子弹",
+      "tier": 4,
+      "price": 100,
+      "stats": [
+        "+5 Ranged Damage",
+        "+10 % Damage",
+        "+10 Range",
+        "-5 % Attack Speed",
+        "-5 % Crit Chance"
+      ],
+      "why": "远程向，镰刀吃近战+收获"
+    },
+    {
+      "id": "item_glass_cannon",
+      "zh": "玻璃大炮",
+      "tier": 3,
+      "price": 75,
+      "stats": [
+        "+25 % Damage",
+        "-3 Armor"
+      ],
+      "why": "+25% 伤害 -3 护甲，收获流靠血量/水果续航，负甲危险"
+    }
+  ],
+  "shop_rules": [
+    "前 10 波把商店重点放在“收获”和辅助武器：镰刀、修枝剪刀、电击枪、铲子同款合并；王冠看到必拿。",
+    "刷新收益在中期材料多时更高：第 8 波后如果材料宽裕，可刷 2–3 次找王冠/拖拉机/献血/辅助武器；前期别刷空。",
+    "献血/每秒自伤类道具要配合生命再生或水果（花园/修枝剪刀/额外胃）再拿，避免失血死亡。",
+    "第 13 波后把重心从收获转到近战/攻速/护甲：镰刀 4 级 0.17 秒极快，攻速和近战乘区收益大。"
+  ],
+  "sources": [
+    {
+      "title": "MetaBrotato – Well Rounded Harvesting Machine Build",
+      "url": "https://www.metabrotato.com/strategies/well-rounded-harvesting-machine-build"
+    },
+    {
+      "title": "Brotato Build – Sickle · Harvesting 指南",
+      "url": "https://brotato.build/en/guides/sickle-harvesting/"
+    },
+    {
+      "title": "Brotato Wiki – Harvesting / Sickle",
+      "url": "https://brotato.wiki.spellsandguns.com/Harvesting"
+    },
+    {
+      "title": "Brotato Builds – Farmer 配装（Garden / Pruner 经济引擎）",
+      "url": "https://brotato-builds.com/builds/Farmer"
+    },
+    {
+      "title": "Steam 指南 – Sickle Farmer / 全角色 Danger 5 心得",
+      "url": "http://www.shturl.cc/031635db77fed1082b0ed2fe890db5e5"
+    }
+  ]
+}

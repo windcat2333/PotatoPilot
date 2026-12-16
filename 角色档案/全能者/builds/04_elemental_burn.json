@@ -1,0 +1,680 @@
+{
+  "schema_version": 1,
+  "id": "elemental_burn",
+  "name": "燃烧扩散（魔杖/火把/喷火器）",
+  "character": "character_well_rounded",
+  "character_zh": "全能者",
+  "archetype": "elemental",
+  "tags": [
+    "元素",
+    "火焰",
+    "燃烧",
+    "持续伤害",
+    "范围"
+  ],
+  "difficulty": "中等",
+  "summary": "香肠让所有攻击 25% 附带燃烧，蛇让燃烧扩散到邻近敌人，希腊火让燃烧额外按当前生命掉血；主武器用魔杖/火把/喷火器叠燃烧，冰锥提供元素直伤，喷火器 99 穿透 + 高频攻击同时吃吸血。6 件火焰套装 +5 元素伤害。",
+  "core_idea": "燃烧伤害吃元素伤害与百分比伤害；燃烧只保留最强一层，但香肠/火把/魔杖/喷火器能不断续杯。喷火器 0.05 秒一发穿透 99 个敌人，是元素流把吸血转化为续航的最佳载体；冰锥 1.0 元素缩放、4 级 0.5 秒一发补直伤。可选雷剑（需先赢一局 Mage 解锁）走 MetaBrotato 的 2 雷剑 + 2 喷火器 + 2 冰锥。",
+  "stat_priorities": [
+    {
+      "stat": "stat_elemental_damage",
+      "label": "元素伤害",
+      "priority": 1,
+      "phase": "全程",
+      "target": "主输出",
+      "note": "同时放大直伤与燃烧每跳"
+    },
+    {
+      "stat": "stat_attack_speed",
+      "label": "攻速",
+      "priority": 2,
+      "phase": "前期起",
+      "target": "越高越好",
+      "note": "决定燃烧施加频率与喷火器吸血次数"
+    },
+    {
+      "stat": "stat_lifesteal",
+      "label": "吸血",
+      "priority": 3,
+      "phase": "中期（有喷火器后）",
+      "target": "8–12%",
+      "note": "喷火器高频触发"
+    },
+    {
+      "stat": "stat_percent_damage",
+      "label": "伤害 %",
+      "priority": 4,
+      "phase": "中后期",
+      "target": "随缘",
+      "note": "燃烧也吃百分比伤害"
+    },
+    {
+      "stat": "stat_max_hp",
+      "label": "最大生命",
+      "priority": 5,
+      "phase": "中期",
+      "target": "80–100",
+      "note": "元素流身板较脆"
+    },
+    {
+      "stat": "stat_armor",
+      "label": "护甲",
+      "priority": 6,
+      "phase": "后期",
+      "target": "8–10",
+      "note": "近身喷火时减伤"
+    },
+    {
+      "stat": "stat_hp_regeneration",
+      "label": "生命再生",
+      "priority": 7,
+      "phase": "后期",
+      "target": "10–15",
+      "note": "炒饭/营火/植物等附带"
+    },
+    {
+      "stat": "stat_harvesting",
+      "label": "收获",
+      "priority": 8,
+      "phase": "前 6 波",
+      "target": "21 左右",
+      "note": "前期可拿肥料/小青蛙，之后停"
+    }
+  ],
+  "sets": [
+    {
+      "set": "set_fire",
+      "name": "火焰 / Fire（Wiki 称 Elemental）",
+      "target_count": 6,
+      "bonus_at_target": "6 件：+5 元素伤害",
+      "ladder": "2/3/4/5/6 件：+1/+2/+3/+4/+5 元素伤害",
+      "note": "游戏内部 set_fire，Wiki 称 Elemental；2/3/4/5/6 件为 +1/+2/+3/+4/+5 元素伤害"
+    }
+  ],
+  "weapon_progression": [
+    {
+      "phase": "开局（1–3 波）",
+      "weapons": [
+        {
+          "id": "weapon_torch",
+          "zh": "火把",
+          "tier": 1,
+          "count": 1,
+          "role": "近战燃烧"
+        },
+        {
+          "id": "weapon_wand",
+          "zh": "魔杖",
+          "tier": 1,
+          "count": 1,
+          "role": "远程燃烧"
+        }
+      ],
+      "note": "火把/魔杖都是 1 级低价武器，燃烧 3 次；同时优先找害怕的香肠"
+    },
+    {
+      "phase": "前期（4–8 波）",
+      "weapons": [
+        {
+          "id": "weapon_wand",
+          "zh": "魔杖",
+          "tier": 2,
+          "count": 2,
+          "role": "远程燃烧"
+        },
+        {
+          "id": "weapon_torch",
+          "zh": "火把",
+          "tier": 2,
+          "count": 2,
+          "role": "近战燃烧"
+        }
+      ],
+      "note": "先把香肠+蛇拿齐；魔杖/火把合成 2 级"
+    },
+    {
+      "phase": "中期（9–14 波）",
+      "weapons": [
+        {
+          "id": "weapon_icicle",
+          "zh": "冰锥",
+          "tier": 3,
+          "count": 1,
+          "role": "元素直伤",
+          "note": "1.0 元素缩放，0.67 秒一发"
+        },
+        {
+          "id": "weapon_flamethrower",
+          "zh": "喷火器",
+          "tier": 3,
+          "count": 1,
+          "role": "穿透燃烧 / 吸血",
+          "note": "3 级即 0.08 秒一发穿透 99"
+        },
+        {
+          "id": "weapon_wand",
+          "zh": "魔杖",
+          "tier": 3,
+          "count": 2,
+          "role": "燃烧"
+        },
+        {
+          "id": "weapon_torch",
+          "zh": "火把",
+          "tier": 3,
+          "count": 2,
+          "role": "燃烧 / 近战补位"
+        }
+      ],
+      "note": "喷火器出来后把 1–2 把火把换掉；补冰块/眼部手术/希腊火"
+    },
+    {
+      "phase": "后期（15–20 波）",
+      "weapons": [
+        {
+          "id": "weapon_flamethrower",
+          "zh": "喷火器",
+          "tier": 4,
+          "count": 2,
+          "role": "主 DPS / 吸血"
+        },
+        {
+          "id": "weapon_icicle",
+          "zh": "冰锥",
+          "tier": 4,
+          "count": 2,
+          "role": "元素直伤"
+        },
+        {
+          "id": "weapon_thunder_sword",
+          "zh": "雷剑",
+          "tier": 4,
+          "count": 2,
+          "role": "可选近战元素",
+          "note": "需赢过 Mage 解锁；2 把可替换魔杖"
+        },
+        {
+          "id": "weapon_wand",
+          "zh": "魔杖",
+          "tier": 4,
+          "count": 2,
+          "role": "燃烧（无雷剑时）"
+        }
+      ],
+      "note": "按 MetaBrotato 元素狂怒思路：2 雷剑 + 2 喷火器 + 2 冰锥；若未解锁雷剑则用 2 魔杖或 2 火球"
+    }
+  ],
+  "final_loadout": [
+    {
+      "id": "weapon_flamethrower",
+      "zh": "喷火器",
+      "tier": 4,
+      "count": 2,
+      "role": "主 DPS / 高频吸血",
+      "sets": [
+        "fire",
+        "heavy"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 207,
+        "damage": 1,
+        "cooldown_frames": 3,
+        "crit_chance": 0.0,
+        "range": 400,
+        "scaling": [
+          "elemental_damagex0.01"
+        ]
+      }
+    },
+    {
+      "id": "weapon_icicle",
+      "zh": "冰锥",
+      "tier": 4,
+      "count": 2,
+      "role": "元素直伤",
+      "sets": [
+        "precise",
+        "fire"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 140,
+        "damage": 40,
+        "cooldown_frames": 30,
+        "crit_chance": 0.2,
+        "range": 400,
+        "scaling": [
+          "elemental_damagex1"
+        ]
+      }
+    },
+    {
+      "id": "weapon_wand",
+      "zh": "魔杖",
+      "tier": 4,
+      "count": 2,
+      "role": "燃烧施加（可换 2 雷剑 / 2 火球）",
+      "sets": [
+        "fire"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 91,
+        "damage": 1,
+        "cooldown_frames": 20,
+        "crit_chance": 0.0,
+        "range": 425,
+        "scaling": [
+          "elemental_damagex1"
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "雷剑元素近战版（需解锁）",
+      "changes": [
+        {
+          "id": "weapon_thunder_sword",
+          "zh": "雷剑",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把魔杖"
+        }
+      ],
+      "note": "雷剑吃 150% 近战 +150% 元素双缩放，命中生成 4 个减速投射物；MetaBrotato Well Rounded Elemental Fury 的配置（2 雷剑 + 2 喷火器 + 2 冰锥）"
+    },
+    {
+      "name": "火球爆炸版",
+      "changes": [
+        {
+          "id": "weapon_fireball",
+          "zh": "火球",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把魔杖"
+        }
+      ],
+      "note": "火球吃 75% 元素并爆炸，清密集怪；与喷火器/冰锥共享火焰套装"
+    },
+    {
+      "name": "雷光刀近战版",
+      "changes": [
+        {
+          "id": "weapon_lightning_shiv",
+          "zh": "雷光刀",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把魔杖/火把"
+        }
+      ],
+      "note": "precise+fire，0.22 秒一发 0.8 近战缩放（不吃元素缩放，偏物理），不推荐纯元素流"
+    }
+  ],
+  "item_priorities": [
+    {
+      "priority": "S",
+      "label": "核心",
+      "items": [
+        {
+          "id": "item_scared_sausage",
+          "zh": "害怕的香肠",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "Attacks have a 25% chance to deal 3x1 (+100%) burning damage"
+          ],
+          "why": "所有攻击 25% 概率附带燃烧（3x1，+100% 元素）；元素流起手第一件"
+        },
+        {
+          "id": "item_snake",
+          "zh": "蛇",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "Burning spreads to an additional nearby enemy",
+            "-1 Max HP"
+          ],
+          "why": "燃烧扩散到相邻敌人；清群质变（-1 最大生命可接受）"
+        },
+        {
+          "id": "item_greek_fire",
+          "zh": "希腊火",
+          "tier": 4,
+          "price": 100,
+          "stats": [
+            "Burning deals an additional 10% of current enemy HP as damage (1% for bosses and elites)",
+            "In Nightmare difficulty, fog visibility increases by 75%"
+          ],
+          "why": "燃烧额外造成敌人当前生命 10% 伤害（Boss/精英 1%），后期质变"
+        },
+        {
+          "id": "item_ice_cube",
+          "zh": "冰块",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "Enemies take 10% more damage for 3 seconds when first hit by Elemental Damage"
+          ],
+          "why": "敌人首次受元素伤害后 3 秒内承受伤害 +10%"
+        },
+        {
+          "id": "item_eyes_surgery",
+          "zh": "眼部手术",
+          "tier": 2,
+          "price": 60,
+          "stats": [
+            "Burning activates 20% faster",
+            "+1 Elemental Damage",
+            "-10 Range"
+          ],
+          "why": "燃烧激活速度加快 20% +1 元素伤害（-10 范围）"
+        },
+        {
+          "id": "item_fuel_tank",
+          "zh": "燃料箱",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+4 Elemental Damage",
+            "-1 Melee Damage",
+            "-1 Ranged Damage"
+          ],
+          "why": "+4 元素伤害（-1 近战 -1 远程）"
+        },
+        {
+          "id": "item_candle",
+          "zh": "蜡烛",
+          "tier": 3,
+          "price": 65,
+          "stats": [
+            "+4 Elemental Damage",
+            "+1 HP Regeneration",
+            "-10% Enemies",
+            "-5 % Damage",
+            "In Nightmare difficulty, fog visibility increases by 25%"
+          ],
+          "why": "+4 元素 +1 生命再生，敌人数量 -10%（-5% 伤害）"
+        },
+        {
+          "id": "item_wolf_helmet",
+          "zh": "野狼头盔",
+          "tier": 4,
+          "price": 90,
+          "stats": [
+            "+10 Elemental Damage",
+            "+20 Luck",
+            "-5 Engineering"
+          ],
+          "why": "+10 元素 +20 幸运（-5 工程）"
+        }
+      ]
+    },
+    {
+      "priority": "A",
+      "label": "高价值",
+      "items": [
+        {
+          "id": "item_frozen_heart",
+          "zh": "冰冻的心",
+          "tier": 3,
+          "price": 90,
+          "stats": [
+            "+8 Elemental Damage",
+            "+5 % Crit Chance",
+            "Weapon damage additionally scales with 10% Elemental Damage",
+            "Burning activates 100% slower"
+          ],
+          "why": "+8 元素 +5% 暴击，武器伤害额外吃 10% 元素；但燃烧激活慢 100%——偏直伤元素（冰锥/雷剑），纯燃烧流不要拿"
+        },
+        {
+          "id": "item_snowball",
+          "zh": "雪球",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+1 Elemental Damage every time you get an item that increases Elemental Damage"
+          ],
+          "why": "每次获得加元素伤害的道具时额外 +1 元素伤害，滚雪球"
+        },
+        {
+          "id": "item_campfire",
+          "zh": "篝火",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+2 Elemental Damage",
+            "+2 HP Regeneration",
+            "-2 % Speed",
+            "In Nightmare difficulty, fog visibility increases by 50%"
+          ],
+          "why": "+2 元素 +2 生命再生（-2% 速度）"
+        },
+        {
+          "id": "item_boiling_water",
+          "zh": "沸水",
+          "tier": 1,
+          "price": 30,
+          "stats": [
+            "+2 Elemental Damage",
+            "-1 Max HP"
+          ],
+          "why": "+2 元素（-1 最大生命）"
+        },
+        {
+          "id": "item_toxic_sludge",
+          "zh": "毒污泥",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+2 Elemental Damage",
+            "-2 % Dodge"
+          ],
+          "why": "+2 元素（-2% 闪避）"
+        },
+        {
+          "id": "item_energy_bracelet",
+          "zh": "能量手环",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+4 % Crit Chance",
+            "+2 Elemental Damage",
+            "-2 Ranged Damage"
+          ],
+          "why": "+4% 暴击 +2 元素（-2 远程）"
+        },
+        {
+          "id": "item_fried_rice",
+          "zh": "炒饭",
+          "tier": 3,
+          "price": 60,
+          "stats": [
+            "+1 HP Regeneration for every currently burning enemy"
+          ],
+          "why": "每个正在燃烧的敌人 +1 生命再生，喷火器点燃全场回血极猛"
+        },
+        {
+          "id": "item_will_o_the_wisp",
+          "zh": "鬼火",
+          "tier": 3,
+          "price": 80,
+          "stats": [
+            "+1 Elemental Damage for every 30 burning enemies you kill during a wave (max +4 per wave)",
+            "-7% Attack Speed"
+          ],
+          "why": "每杀 30 个燃烧敌人 +1 元素伤害（本波最多 +4，-7% 攻速）"
+        },
+        {
+          "id": "item_charcoal",
+          "zh": "木炭",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+1 Elemental Damage",
+            "+2 Melee Damage",
+            "-2 Harvesting"
+          ],
+          "why": "+1 元素 +2 近战（-2 收获），前中期过渡"
+        },
+        {
+          "id": "item_coffee",
+          "zh": "咖啡",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+10 % Attack Speed",
+            "-2 % Damage"
+          ],
+          "why": "+10% 攻速（-2% 伤害），提高燃烧触发"
+        },
+        {
+          "id": "item_medal",
+          "zh": "勋章",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+3 Max HP",
+            "+3 % Damage",
+            "+1 Armor",
+            "+3 % Speed",
+            "-4 % Crit Chance"
+          ],
+          "why": "+3 最大生命 +3% 伤害 +1 护甲 +3% 速度（-4% 暴击）"
+        },
+        {
+          "id": "item_plant",
+          "zh": "植物",
+          "tier": 1,
+          "price": 15,
+          "stats": [
+            "+3 HP Regeneration",
+            "-1 % Life Steal"
+          ],
+          "why": "+3 生命再生（-1% 吸血），喷火器吸血高后可拿"
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "label": "可选 / 情境",
+      "items": [
+        {
+          "id": "item_cape",
+          "zh": "斗篷",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "+5 % Life Steal",
+            "+20 % Dodge",
+            "-2 Melee Damage",
+            "-2 Ranged Damage",
+            "-2 Elemental Damage"
+          ],
+          "why": "+5% 吸血 +20% 闪避（-2 近/远/元素，会扣 2 元素，仅缺生存时拿）"
+        },
+        {
+          "id": "item_alien_magic",
+          "zh": "外星魔法",
+          "tier": 3,
+          "price": 85,
+          "stats": [
+            "+8 Max HP",
+            "+3 HP Regeneration",
+            "-8 Luck"
+          ],
+          "why": "+8 最大生命 +3 生命再生（-8 幸运），补身板"
+        },
+        {
+          "id": "item_tardigrade",
+          "zh": "水熊虫",
+          "tier": 3,
+          "price": 50,
+          "stats": [
+            "Nullifies the damage of one hit taken every wave"
+          ],
+          "why": "每波免疫一次伤害，19–20 波容错"
+        }
+      ]
+    }
+  ],
+  "avoid_items": [
+    {
+      "id": "item_mastery",
+      "zh": "精湛技艺",
+      "tier": 2,
+      "price": 55,
+      "stats": [
+        "+6 Melee Damage",
+        "-3 Ranged Damage"
+      ],
+      "why": "+6 近战 -3 远程，元素流不吃近战/远程"
+    },
+    {
+      "id": "item_heavy_bullets",
+      "zh": "重型子弹",
+      "tier": 4,
+      "price": 100,
+      "stats": [
+        "+5 Ranged Damage",
+        "+10 % Damage",
+        "+10 Range",
+        "-5 % Attack Speed",
+        "-5 % Crit Chance"
+      ],
+      "why": "+5 远程 -5% 攻速 -5% 暴击，纯火焰流吃不到远程且扣攻速"
+    },
+    {
+      "id": "item_pumpkin",
+      "zh": "南瓜",
+      "tier": 2,
+      "price": 40,
+      "stats": [
+        "+15% Piercing Damage. Can't go above base damage",
+        "-2 % Damage"
+      ],
+      "why": "穿透向，喷火器已 99 穿透"
+    },
+    {
+      "id": "item_glass_cannon",
+      "zh": "玻璃大炮",
+      "tier": 3,
+      "price": 75,
+      "stats": [
+        "+25 % Damage",
+        "-3 Armor"
+      ],
+      "why": "-3 护甲换 25% 伤害，元素流身板脆，30–60% 承伤放大风险高"
+    }
+  ],
+  "shop_rules": [
+    "开局见到害怕的香肠必拿；第二优先蛇；之后看到喷火器/冰锥就围绕它们合成。",
+    "前 6 波可顺手拿收获到 21，之后停；把材料投入元素伤害、攻速、吸血。",
+    "第 9–14 波补冰块/眼部手术；第 15 波后找希腊火、补最大生命/护甲/再生。",
+    "喷火器出来前用火把/魔杖打工；不要让模型因为“元素”标签去买工程/近战物理武器。",
+    "雷剑需要先赢一局 Mage 解锁；未解锁时用魔杖/火球替代，不影响构筑成立。"
+  ],
+  "sources": [
+    {
+      "title": "MetaBrotato – Well Rounded Elemental Fury Build",
+      "url": "https://www.metabrotato.com/strategies/well-rounded-elemental-fury-build/"
+    },
+    {
+      "title": "Brotato Build – Burning Spread 指南",
+      "url": "https://brotato.build/en/guides/burning-spread/"
+    },
+    {
+      "title": "Brotato Builds – Mage 配装（Scared Sausage / Snake / Greek Fire）",
+      "url": "https://brotato-builds.com/builds/Mage"
+    },
+    {
+      "title": "Brotato Wiki – Thunder Sword",
+      "url": "https://brotato.wiki.spellsandguns.com/Thunder_Sword"
+    },
+    {
+      "title": "Steam 社区 – Need mage advice（燃烧机制讨论）",
+      "url": "http://www.shturl.cc/652535cb639000e6ebc53b80aba2b359"
+    }
+  ]
+}

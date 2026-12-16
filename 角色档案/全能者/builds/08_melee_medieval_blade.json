@@ -1,0 +1,729 @@
+{
+  "schema_version": 1,
+  "id": "melee_medieval_blade",
+  "name": "剑与中世纪（剑/尖刺盾/雷剑）",
+  "character": "character_well_rounded",
+  "character_zh": "全能者",
+  "archetype": "melee",
+  "tags": [
+    "近战",
+    "剑",
+    "中世纪",
+    "护甲",
+    "吸血"
+  ],
+  "difficulty": "容易",
+  "summary": "剑（blade+medieval）主力输出，尖刺盾按护甲 2 倍缩放伤害并补坦度；6 件中世纪 +3 护甲 +6% 闪避、4 件刀刃 +3 近战 +3% 吸血。雷剑（需解锁）2 把替换剑变成 4 中世纪 +4 刀刃的复合构筑。",
+  "core_idea": "剑 2 级 30 伤/0.67 秒，3–4 级 45/65 伤且冷却 0.52/0.37 秒，近战 1.0 缩放；尖刺盾 1.0–2.0 护甲缩放，越坦伤害越高（4 级 30 伤/0.45 秒 × 2 护甲）。全能者均衡身板 + 中世纪护甲/闪避 + 刀刃吸血，是稳定通关的硬派近战。MetaBrotato 的 Well Rounded Max Damage Potato Overload（2 船长的剑 + 2 电锯 + 2 拳；酸液/异形眼球/三叶草）证明全能者也能吃高攻速近战混搭。",
+  "stat_priorities": [
+    {
+      "stat": "stat_melee_damage",
+      "label": "近战伤害",
+      "priority": 1,
+      "phase": "全程",
+      "target": "主输出",
+      "note": "剑 1.0 缩放；尖刺盾吃护甲不吃近战"
+    },
+    {
+      "stat": "stat_attack_speed",
+      "label": "攻速",
+      "priority": 2,
+      "phase": "前期起",
+      "target": "40–60%+",
+      "note": "剑/雷剑高频触发"
+    },
+    {
+      "stat": "stat_armor",
+      "label": "护甲",
+      "priority": 3,
+      "phase": "中期",
+      "target": "15+",
+      "note": "尖刺盾伤害 = 护甲 ×1~2，兼顾生存"
+    },
+    {
+      "stat": "stat_max_hp",
+      "label": "最大生命",
+      "priority": 4,
+      "phase": "中期",
+      "target": "90–120",
+      "note": "近战贴脸"
+    },
+    {
+      "stat": "stat_lifesteal",
+      "label": "吸血",
+      "priority": 5,
+      "phase": "中期",
+      "target": "8–12%",
+      "note": "刀刃 4 件 +3%，配磨刀石/血手"
+    },
+    {
+      "stat": "stat_percent_damage",
+      "label": "伤害 %",
+      "priority": 6,
+      "phase": "全程",
+      "target": "随缘",
+      "note": "通用乘区"
+    },
+    {
+      "stat": "stat_crit_chance",
+      "label": "暴击率",
+      "priority": 7,
+      "phase": "中后期",
+      "target": "30%+",
+      "note": "剑暴击 x2"
+    },
+    {
+      "stat": "stat_dodge",
+      "label": "闪避",
+      "priority": 8,
+      "phase": "中后期",
+      "target": "20–40%",
+      "note": "中世纪 6 件 +6%"
+    }
+  ],
+  "sets": [
+    {
+      "set": "set_blade",
+      "name": "刀刃 / Blade",
+      "target_count": 4,
+      "bonus_at_target": "4 件：+3 近战伤害、+3% 吸血",
+      "ladder": "2/3/4/5/6 件：+1/+2/+3/+4/+5 近战伤害，+1/+2/+3/+4/+5% 吸血",
+      "note": "剑、斩首剑、雷剑、船长的剑、电锯、圆锯均为刀刃；6 件时 +5 近战 +5% 吸血"
+    },
+    {
+      "set": "set_medieval",
+      "name": "中世纪 / Medieval",
+      "target_count": 6,
+      "bonus_at_target": "6 件：+3 护甲、+6% 闪避",
+      "ladder": "2/3/4/5/6 件：+1/+1/+2/+2/+3 护甲，+0/+3/+3/+6/+6% 闪避",
+      "note": "剑、斩首剑、尖刺盾、长矛、三叉戟、狼牙棒、短木棍均属中世纪"
+    },
+    {
+      "set": "set_blunt",
+      "name": "钝器 / Blunt",
+      "target_count": 2,
+      "bonus_at_target": "2 件：+1 护甲、-2% 速度",
+      "ladder": "2/3/4/5/6 件：+1/+1/+2/+2/+3 护甲，+0/+3/+3/+6/+6 最大生命，-2/-4/-6/-8/-10% 速度",
+      "note": "尖刺盾 2 把自带钝器 2 件"
+    }
+  ],
+  "weapon_progression": [
+    {
+      "phase": "开局（1–3 波）",
+      "weapons": [
+        {
+          "id": "weapon_sword",
+          "zh": "剑",
+          "tier": 1,
+          "count": 1,
+          "role": "核心",
+          "note": "剑 1 级 30 伤/0.67 秒；全能者起手剑即可"
+        }
+      ],
+      "note": "也可 spiky_shield_1 起手，但先把剑补到 2 把保证清怪"
+    },
+    {
+      "phase": "前期（4–8 波）",
+      "weapons": [
+        {
+          "id": "weapon_sword",
+          "zh": "剑",
+          "tier": 2,
+          "count": 2,
+          "role": "核心"
+        },
+        {
+          "id": "weapon_spiky_shield",
+          "zh": "尖刺盾",
+          "tier": 2,
+          "count": 1,
+          "role": "护甲坦位"
+        }
+      ],
+      "note": "凑刀刃 2 件（+1 近战 +1% 吸血）；剑优先合成"
+    },
+    {
+      "phase": "中期（9–14 波）",
+      "weapons": [
+        {
+          "id": "weapon_sword",
+          "zh": "剑",
+          "tier": 3,
+          "count": 3,
+          "role": "核心"
+        },
+        {
+          "id": "weapon_spiky_shield",
+          "zh": "尖刺盾",
+          "tier": 3,
+          "count": 2,
+          "role": "护甲伤害"
+        },
+        {
+          "id": "weapon_jousting_lance",
+          "zh": "长矛",
+          "tier": 3,
+          "count": 1,
+          "role": "可选速度向",
+          "note": "0.5 近战 + 0.4 速度缩放"
+        }
+      ],
+      "note": "开始堆护甲（尖刺盾直接受益）；可补 1–2 把雷剑（已解锁时）"
+    },
+    {
+      "phase": "后期（15–20 波）",
+      "weapons": [
+        {
+          "id": "weapon_sword",
+          "zh": "剑",
+          "tier": 4,
+          "count": 2,
+          "role": "主输出"
+        },
+        {
+          "id": "weapon_bloody_vorpal",
+          "zh": "斩首剑",
+          "tier": 4,
+          "count": 2,
+          "role": "主输出",
+          "note": "斩首剑 55 伤/0.33 秒，blade+medieval"
+        },
+        {
+          "id": "weapon_spiky_shield",
+          "zh": "尖刺盾",
+          "tier": 4,
+          "count": 2,
+          "role": "护甲坦位/输出"
+        }
+      ],
+      "note": "4 刀刃 + 6 中世纪 + 2 钝器；若已解锁雷剑，可把 1–2 把剑换 thunder_sword_4"
+    }
+  ],
+  "final_loadout": [
+    {
+      "id": "weapon_sword",
+      "zh": "剑",
+      "tier": 4,
+      "count": 2,
+      "role": "主输出（blade+medieval）",
+      "sets": [
+        "blade",
+        "medieval"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 190,
+        "damage": 65,
+        "cooldown_frames": 22,
+        "crit_chance": 0.03,
+        "range": 200,
+        "scaling": [
+          "melee_damagex1"
+        ]
+      }
+    },
+    {
+      "id": "weapon_bloody_vorpal",
+      "zh": "斩首剑",
+      "tier": 4,
+      "count": 2,
+      "role": "主输出（blade+medieval）",
+      "sets": [
+        "blade",
+        "medieval"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 200,
+        "damage": 55,
+        "cooldown_frames": 20,
+        "crit_chance": 0.03,
+        "range": 200,
+        "scaling": [
+          "melee_damagex1"
+        ]
+      }
+    },
+    {
+      "id": "weapon_spiky_shield",
+      "zh": "尖刺盾",
+      "tier": 4,
+      "count": 2,
+      "role": "护甲坦位 / 护甲缩放输出",
+      "sets": [
+        "medieval",
+        "blunt"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 122,
+        "damage": 30,
+        "cooldown_frames": 27,
+        "crit_chance": 0.03,
+        "range": 150,
+        "scaling": [
+          "armorx2"
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "雷剑元素版（需解锁）",
+      "changes": [
+        {
+          "id": "weapon_thunder_sword",
+          "zh": "雷剑",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把剑"
+        }
+      ],
+      "note": "雷剑 blade+fire：4 级 75 伤 × (1.5 近战+1.5 元素)、0.45 秒一发，命中生成 4 个减速投射物；需先赢一局 Mage 解锁"
+    },
+    {
+      "name": "船长+电锯+拳混搭（参考 MetaBrotato）",
+      "changes": [
+        {
+          "id": "weapon_captains_sword",
+          "zh": "船长的剑",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把剑"
+        },
+        {
+          "id": "weapon_chainsaw",
+          "zh": "电锯",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把斩首剑"
+        },
+        {
+          "id": "weapon_fist",
+          "zh": "拳",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把尖刺盾"
+        }
+      ],
+      "note": "MetaBrotato Well Rounded Max Damage Potato Overload 原配方；船长的剑 80 伤 × 近战+诅咒、电锯 20 伤极高频、拳 64 伤；核心道具 酸液/异形眼球/三叶草"
+    },
+    {
+      "name": "尖刺盾坦度版",
+      "changes": [
+        {
+          "id": "weapon_spiky_shield",
+          "zh": "尖刺盾",
+          "tier": 4,
+          "count": 4,
+          "role": "替换 2 把斩首剑 + 2 把剑"
+        }
+      ],
+      "note": "4 盾 + 2 剑：护甲 25+ 后尖刺盾 30 伤 ×2 护甲 = 60 面板/0.45 秒；极硬但清群慢，需要攻速/移速补"
+    }
+  ],
+  "item_priorities": [
+    {
+      "priority": "S",
+      "label": "核心",
+      "items": [
+        {
+          "id": "item_potato",
+          "zh": "土豆",
+          "tier": 4,
+          "price": 95,
+          "stats": [
+            "+3 Max HP",
+            "+2 HP Regeneration",
+            "+1 % Life Steal",
+            "+5 % Damage",
+            "+5 % Attack Speed",
+            "+3 % Speed",
+            "+3 % Dodge",
+            "+1 Armor",
+            "+5 Luck"
+          ],
+          "why": "+3 最大生命 +2 再生 +1% 吸血 +5% 伤害/攻速 +3% 速度/闪避 +1 护甲 +5 幸运，全属性"
+        },
+        {
+          "id": "item_whetstone",
+          "zh": "磨刀石",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+4 % Life Steal",
+            "-3 Knockback"
+          ],
+          "why": "+4% 吸血（-3 击退），配刀刃吸血"
+        },
+        {
+          "id": "item_triangle_of_power",
+          "zh": "三角之力",
+          "tier": 3,
+          "price": 65,
+          "stats": [
+            "+20 % Damage",
+            "+1 Armor",
+            "-2 % Damage when you take damage until the end of the wave"
+          ],
+          "why": "+20% 伤害 +1 护甲"
+        },
+        {
+          "id": "item_exoskeleton",
+          "zh": "外骨骼",
+          "tier": 4,
+          "price": 90,
+          "stats": [
+            "+3 Armor",
+            "+5 % Crit Chance",
+            "+5 Engineering",
+            "+5 % Speed",
+            "-2 HP Regeneration",
+            "-2 % Life Steal"
+          ],
+          "why": "+3 护甲 +5% 暴击 +5 工程 +5% 速度"
+        },
+        {
+          "id": "item_mastery",
+          "zh": "精湛技艺",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+6 Melee Damage",
+            "-3 Ranged Damage"
+          ],
+          "why": "+6 近战（-3 远程）"
+        },
+        {
+          "id": "item_big_arms",
+          "zh": "巨臂",
+          "tier": 4,
+          "price": 105,
+          "stats": [
+            "+12 Melee Damage",
+            "+6 Ranged Damage",
+            "+3 Knockback",
+            "-3 % Attack Speed",
+            "-3 % Speed"
+          ],
+          "why": "+12 近战 +6 远程（-3% 攻速/速度）"
+        },
+        {
+          "id": "item_bloody_hand",
+          "zh": "血淋淋的手",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "+10 % Life Steal",
+            "+2 % Damage for every 1 % Life Steal you have",
+            "You take 1 damage per second (does not give invulnerability time)"
+          ],
+          "why": "+10% 吸血；每 1% 吸血 +2% 伤害（每秒自伤 1，靠吸血/高血量兜底）"
+        },
+        {
+          "id": "item_acid",
+          "zh": "酸液",
+          "tier": 2,
+          "price": 65,
+          "stats": [
+            "+8 Max HP",
+            "-2 % Dodge",
+            "-2 Knockback"
+          ],
+          "why": "+8 最大生命（-2% 闪避 -2 击退）"
+        },
+        {
+          "id": "item_clover",
+          "zh": "三叶草",
+          "tier": 3,
+          "price": 65,
+          "stats": [
+            "+20 Luck",
+            "+6 % Dodge",
+            "-2 % Life Steal"
+          ],
+          "why": "+20 幸运 +6% 闪避（-2% 吸血）"
+        },
+        {
+          "id": "item_alien_eyes",
+          "zh": "异形眼球",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "Shoots 6 alien eyes around you every 3 seconds dealing 6 (+50%) damage each"
+          ],
+          "why": "每 3 秒放 6 颗异形眼球（6+50% 伤害），MetaBrotato Max Damage 套核心"
+        }
+      ]
+    },
+    {
+      "priority": "A",
+      "label": "高价值",
+      "items": [
+        {
+          "id": "item_saltwater",
+          "zh": "盐水",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+2 Melee Damage",
+            "+3 % Attack Speed",
+            "+10 % Speed for 3 seconds when you take damage",
+            "-1 Elemental Damage"
+          ],
+          "why": "+2 近战 +3% 攻速（-1 元素）"
+        },
+        {
+          "id": "item_little_muscley_dude",
+          "zh": "肌肉小子",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+3 Melee Damage",
+            "+5 Max HP",
+            "-15 Range"
+          ],
+          "why": "+3 近战 +5 最大生命（-15 范围）"
+        },
+        {
+          "id": "item_goat_skull",
+          "zh": "山羊头骨",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "+3 Melee Damage",
+            "-2 % Crit Chance"
+          ],
+          "why": "+3 近战（-2% 暴击）"
+        },
+        {
+          "id": "item_medal",
+          "zh": "勋章",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+3 Max HP",
+            "+3 % Damage",
+            "+1 Armor",
+            "+3 % Speed",
+            "-4 % Crit Chance"
+          ],
+          "why": "+3 最大生命 +3% 伤害 +1 护甲 +3% 速度（-4% 暴击）"
+        },
+        {
+          "id": "item_warrior_helmet",
+          "zh": "士兵头盔",
+          "tier": 3,
+          "price": 80,
+          "stats": [
+            "+3 Armor",
+            "+5 Max HP",
+            "-5 % Speed"
+          ],
+          "why": "+3 护甲 +5 最大生命（-5% 速度）"
+        },
+        {
+          "id": "item_metal_plate",
+          "zh": "金属板",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+2 Armor",
+            "-3 % Damage"
+          ],
+          "why": "+2 护甲（-3% 伤害）"
+        },
+        {
+          "id": "item_leather_vest",
+          "zh": "皮革背心",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+2 Armor",
+            "+6 % Dodge",
+            "-3 Max HP"
+          ],
+          "why": "+2 护甲 +6% 闪避（-3 最大生命）"
+        },
+        {
+          "id": "item_riposte",
+          "zh": "反击",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+2 Melee Damage",
+            "100% chance to deal 1 (300%) damage to an enemy when dodging their attack"
+          ],
+          "why": "+2 近战；闪避后 100% 反击 300% 伤害"
+        },
+        {
+          "id": "item_blood_leech",
+          "zh": "血蛭",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+2 % Life Steal",
+            "+2 HP Regeneration",
+            "-3 Harvesting"
+          ],
+          "why": "+2% 吸血 +2 生命再生（-3 收获）"
+        },
+        {
+          "id": "item_plant",
+          "zh": "植物",
+          "tier": 1,
+          "price": 15,
+          "stats": [
+            "+3 HP Regeneration",
+            "-1 % Life Steal"
+          ],
+          "why": "+3 生命再生（-1% 吸血）"
+        },
+        {
+          "id": "item_adrenaline",
+          "zh": "肾上腺素",
+          "tier": 3,
+          "price": 60,
+          "stats": [
+            "+5 % Dodge",
+            "50% chance to heal 5 HP when dodging an attack"
+          ],
+          "why": "+5% 闪避，闪避 50% 回 5 血"
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "label": "可选 / 情境",
+      "items": [
+        {
+          "id": "item_focus",
+          "zh": "焦点",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "+30 % Damage",
+            "-3 % Attack Speed for every different weapon you have"
+          ],
+          "why": "+30% 伤害但每 1 种不同武器 -3% 攻速；本套 3 家族会有 -9% 攻速，慎拿"
+        },
+        {
+          "id": "item_glass_cannon",
+          "zh": "玻璃大炮",
+          "tier": 3,
+          "price": 75,
+          "stats": [
+            "+25 % Damage",
+            "-3 Armor"
+          ],
+          "why": "+25% 伤害 -3 护甲，护甲富裕时再拿"
+        }
+      ]
+    }
+  ],
+  "avoid_items": [
+    {
+      "id": "item_ball_and_chain",
+      "zh": "链球",
+      "tier": 3,
+      "price": 75,
+      "stats": [
+        "+15 % Damage",
+        "+3 Armor",
+        "+5 Knockback",
+        "-3 % Speed",
+        "Weapons have a minimum cooldown of 0.75 seconds between attacks"
+      ],
+      "why": "武器最小攻击间隔 0.75 秒，废掉剑/雷剑/电锯攻速"
+    },
+    {
+      "id": "item_pocket_factory",
+      "zh": "口袋工厂",
+      "tier": 2,
+      "price": 75,
+      "stats": [
+        "+2 Engineering",
+        "Killing a tree spawns a turret"
+      ],
+      "why": "工程向，近战剑流不拿"
+    },
+    {
+      "id": "item_gnome",
+      "zh": "地精",
+      "tier": 4,
+      "price": 100,
+      "stats": [
+        "+10 Melee Damage",
+        "+10 Elemental Damage",
+        "-20 Range",
+        "-20% pickup range"
+      ],
+      "why": "+10 近战 +10 元素但 -20 范围，剑是中距离横扫，范围重要"
+    },
+    {
+      "id": "item_scope",
+      "zh": "瞄准镜",
+      "tier": 2,
+      "price": 48,
+      "stats": [
+        "+2 Ranged Damage",
+        "+25 Range",
+        "-7 % Attack Speed"
+      ],
+      "why": "+2 远程 +25 范围 -7% 攻速，无收益"
+    },
+    {
+      "id": "item_heavy_bullets",
+      "zh": "重型子弹",
+      "tier": 4,
+      "price": 100,
+      "stats": [
+        "+5 Ranged Damage",
+        "+10 % Damage",
+        "+10 Range",
+        "-5 % Attack Speed",
+        "-5 % Crit Chance"
+      ],
+      "why": "远程向且扣攻速/暴击"
+    },
+    {
+      "id": "item_blood_donation",
+      "zh": "献血",
+      "tier": 3,
+      "price": 50,
+      "stats": [
+        "+40 Harvesting",
+        "You take 1 damage per second (does not give invulnerability time)"
+      ],
+      "why": "+40 收获但每秒自伤，近战剑流不靠收获且自伤叠血手危险"
+    }
+  ],
+  "shop_rules": [
+    "前 8 波只买剑/尖刺盾同款合成；剑到 3 级后再补尖刺盾。",
+    "中期（9–14 波）护甲是第一生存属性也是尖刺盾伤害属性：优先金属板/皮革背心/铁甲类；目标护甲 15+。",
+    "吸血靠刀刃套装 + 磨刀石 + 血手；血手每秒自伤 1，需有 10%+ 吸血或 50+ 生命再生兜底。",
+    "雷剑/船长之剑/斩首剑高阶货出现时再考虑换武器；没有雷剑就老实 4 剑 + 2 盾。"
+  ],
+  "sources": [
+    {
+      "title": "MetaBrotato – Well Rounded Max Damage Potato Overload",
+      "url": "https://www.metabrotato.com/strategies/well-rounded-max-damage-potato-overload"
+    },
+    {
+      "title": "MetaBrotato – Sword 武器页",
+      "url": "https://www.metabrotato.com/weapons/sword"
+    },
+    {
+      "title": "Brotato Wiki – Thunder Sword",
+      "url": "https://brotato.wiki.spellsandguns.com/Thunder_Sword"
+    },
+    {
+      "title": "JustGameGuides – Thunder Sword by tier",
+      "url": "https://justgameguides.com/game/brotato/weapons/weapon-thunder-sword"
+    },
+    {
+      "title": "JustGameGuides – Weapon Classes and Set Bonuses",
+      "url": "https://justgameguides.com/game/brotato/weapon-classes"
+    }
+  ]
+}

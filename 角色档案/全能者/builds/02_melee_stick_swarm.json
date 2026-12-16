@@ -1,0 +1,602 @@
+{
+  "schema_version": 1,
+  "id": "melee_stick_swarm",
+  "name": "六树枝·原始叠伤",
+  "character": "character_well_rounded",
+  "character_zh": "全能者",
+  "archetype": "melee",
+  "tags": [
+    "近战",
+    "原始",
+    "树枝",
+    "低成本",
+    "高成长"
+  ],
+  "difficulty": "中等（依赖商店/刷新刷同款）",
+  "summary": "围绕树枝（Stick）的特殊叠伤：每多 1 根树枝，每根树枝按自身品质额外 +4/+6/+8/+10 基础伤害；6 根红树枝时每根约 62 基础伤害、0.5 秒一击。6 件原始套装再给 +15 最大生命。",
+  "core_idea": "树枝单看面板低（4 级仅 12 伤），强在“额外树枝加基础伤害”是平方级成长：6 根红树枝 ×（12 + 5×10）= 372 基础面板，再乘近战伤害与攻速。全能者初始 +8 收获能支撑前期经济去找树枝。要点：只收真树枝 weapon_stick，别把短木棍 weapon_fighting_stick、刺棍 weapon_cacti_club、火把 weapon_torch 当成叠伤件（它们不给树枝加成）。",
+  "stat_priorities": [
+    {
+      "stat": "stat_attack_speed",
+      "label": "攻速",
+      "priority": 1,
+      "phase": "1 波起",
+      "target": "越高越好（0.5s→0.25s 级）",
+      "note": "树枝基础冷却 0.70→0.50 秒，攻速直接乘 DPS 与叠伤收益"
+    },
+    {
+      "stat": "stat_melee_damage",
+      "label": "近战伤害",
+      "priority": 2,
+      "phase": "全程",
+      "target": "主输出",
+      "note": "树枝 1.0 近战缩放，6 根都吃"
+    },
+    {
+      "stat": "stat_harvesting",
+      "label": "收获",
+      "priority": 3,
+      "phase": "前 8 波",
+      "target": "20–40",
+      "note": "前期补经济找树枝；中后期让位给输出"
+    },
+    {
+      "stat": "stat_percent_damage",
+      "label": "伤害 %",
+      "priority": 4,
+      "phase": "中期",
+      "target": "随缘",
+      "note": "放大每根树枝面板"
+    },
+    {
+      "stat": "stat_max_hp",
+      "label": "最大生命",
+      "priority": 5,
+      "phase": "中后期",
+      "target": "80–100",
+      "note": "原始套装 +15，近战贴脸需要血量"
+    },
+    {
+      "stat": "stat_lifesteal",
+      "label": "吸血",
+      "priority": 6,
+      "phase": "中后期",
+      "target": "8–12%",
+      "note": "贴脸续航"
+    },
+    {
+      "stat": "stat_armor",
+      "label": "护甲",
+      "priority": 7,
+      "phase": "后期",
+      "target": "8–12",
+      "note": "近战容错"
+    },
+    {
+      "stat": "stat_speed",
+      "label": "移速",
+      "priority": 8,
+      "phase": "全程",
+      "target": "15%+",
+      "note": "追怪和躲弹，全能者自带 +5%"
+    },
+    {
+      "stat": "stat_crit_chance",
+      "label": "暴击率",
+      "priority": 9,
+      "phase": "后期",
+      "target": "随缘",
+      "note": "树枝暴击 x2、基础 3%"
+    }
+  ],
+  "sets": [
+    {
+      "set": "set_primitive",
+      "name": "原始 / Primitive",
+      "target_count": 6,
+      "bonus_at_target": "6 件：+15 最大生命",
+      "ladder": "2/3/4/5/6 件：+3/+6/+9/+12/+15 最大生命",
+      "note": "树枝均为原始；6 件原始同时给低成本血量"
+    }
+  ],
+  "weapon_progression": [
+    {
+      "phase": "开局（1–3 波）",
+      "weapons": [
+        {
+          "id": "weapon_stick",
+          "zh": "树枝",
+          "tier": 1,
+          "count": 1,
+          "role": "叠伤核心",
+          "note": "初始武器可选树枝；商店有就买"
+        }
+      ],
+      "note": "只拿树枝；其他武器最多临时 1 把清怪，尽快换回树枝"
+    },
+    {
+      "phase": "前期（4–8 波）",
+      "weapons": [
+        {
+          "id": "weapon_stick",
+          "zh": "树枝",
+          "tier": 1,
+          "count": 4,
+          "role": "叠伤核心",
+          "note": "4 根 1 级树枝已开始质变：每根 +12 基础伤害"
+        }
+      ],
+      "note": "优先把数量凑到 4–6 根；两两同阶合成，别急着升单根红"
+    },
+    {
+      "phase": "中期（9–14 波）",
+      "weapons": [
+        {
+          "id": "weapon_stick",
+          "zh": "树枝",
+          "tier": 3,
+          "count": 6,
+          "role": "叠伤核心"
+        }
+      ],
+      "note": "维持 6 根，逐对合成到 3 级（每根额外 +8×5=+40 面板）；开始补攻速/近战/护甲"
+    },
+    {
+      "phase": "后期（15–20 波）",
+      "weapons": [
+        {
+          "id": "weapon_stick",
+          "zh": "树枝",
+          "tier": 4,
+          "count": 6,
+          "role": "叠伤核心",
+          "note": "6 根红树枝：每根 12 + 5×10 = 62 基础伤害"
+        }
+      ],
+      "note": "若最后 1 根迟迟不红，可先用 1 把火把/矛过渡，但不要长期破坏 6 树枝叠伤"
+    }
+  ],
+  "final_loadout": [
+    {
+      "id": "weapon_stick",
+      "zh": "树枝",
+      "tier": 4,
+      "count": 6,
+      "role": "叠伤核心（6 根红树枝）",
+      "sets": [
+        "primitive"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 91,
+        "damage": 12,
+        "cooldown_frames": 30,
+        "crit_chance": 0.03,
+        "range": 175,
+        "scaling": [
+          "melee_damagex1"
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "火把清群版",
+      "changes": [
+        {
+          "id": "weapon_torch",
+          "zh": "火把",
+          "tier": 4,
+          "count": 1,
+          "role": "替换 1 根树枝"
+        }
+      ],
+      "note": "火把同时是原始套装，1 把 4 级 0.22 秒一击附带燃烧清群；代价是少 1 根树枝叠伤（-50 基础伤害/根），仅在群怪压力大时用"
+    },
+    {
+      "name": "矛补射程版",
+      "changes": [
+        {
+          "id": "weapon_spear",
+          "zh": "矛",
+          "tier": 4,
+          "count": 1,
+          "role": "替换 1 根树枝"
+        }
+      ],
+      "note": "矛 4 级 60 伤/0.30 秒，面板高于红树枝但同样会削弱叠伤，非必要不换"
+    }
+  ],
+  "item_priorities": [
+    {
+      "priority": "S",
+      "label": "核心",
+      "items": [
+        {
+          "id": "item_triangle_of_power",
+          "zh": "三角之力",
+          "tier": 3,
+          "price": 65,
+          "stats": [
+            "+20 % Damage",
+            "+1 Armor",
+            "-2 % Damage when you take damage until the end of the wave"
+          ],
+          "why": "+20% 伤害 +1 护甲，本套几乎没有废属性（-2% 伤害受击后叠层可接受）"
+        },
+        {
+          "id": "item_exoskeleton",
+          "zh": "外骨骼",
+          "tier": 4,
+          "price": 90,
+          "stats": [
+            "+3 Armor",
+            "+5 % Crit Chance",
+            "+5 Engineering",
+            "+5 % Speed",
+            "-2 HP Regeneration",
+            "-2 % Life Steal"
+          ],
+          "why": "+3 护甲 +5% 暴击 +5 工程 +5% 速度，攻防兼备"
+        },
+        {
+          "id": "item_power_generator",
+          "zh": "发电机",
+          "tier": 3,
+          "price": 65,
+          "stats": [
+            "+1 % Damage for every permanent 1 % Speed you have",
+            "-5 % Damage"
+          ],
+          "why": "每 1% 速度 +1% 伤害；全能者自带 +5% 速度且近战要移速追击，收益高（-5% 伤害保底）"
+        },
+        {
+          "id": "item_saltwater",
+          "zh": "盐水",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+2 Melee Damage",
+            "+3 % Attack Speed",
+            "+10 % Speed for 3 seconds when you take damage",
+            "-1 Elemental Damage"
+          ],
+          "why": "+2 近战 +3% 攻速，几乎无损（-1 元素）"
+        },
+        {
+          "id": "item_big_arms",
+          "zh": "巨臂",
+          "tier": 4,
+          "price": 105,
+          "stats": [
+            "+12 Melee Damage",
+            "+6 Ranged Damage",
+            "+3 Knockback",
+            "-3 % Attack Speed",
+            "-3 % Speed"
+          ],
+          "why": "+12 近战 +6 远程，巨额面板（-3% 攻速/速度可接受）"
+        },
+        {
+          "id": "item_mastery",
+          "zh": "精湛技艺",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+6 Melee Damage",
+            "-3 Ranged Damage"
+          ],
+          "why": "+6 近战，纯增益（-3 远程无影响）"
+        },
+        {
+          "id": "item_whetstone",
+          "zh": "磨刀石",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+4 % Life Steal",
+            "-3 Knockback"
+          ],
+          "why": "+4% 吸血，贴脸续航核心"
+        },
+        {
+          "id": "item_bat",
+          "zh": "蝙蝠",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+2 % Life Steal",
+            "-2 Harvesting"
+          ],
+          "why": "+2% 吸血，前期便宜（-2 收获，收获完成后无痛）"
+        },
+        {
+          "id": "item_blood_leech",
+          "zh": "血蛭",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+2 % Life Steal",
+            "+2 HP Regeneration",
+            "-3 Harvesting"
+          ],
+          "why": "+2% 吸血 +2 生命再生（-3 收获）"
+        }
+      ]
+    },
+    {
+      "priority": "A",
+      "label": "高价值",
+      "items": [
+        {
+          "id": "item_boxing_glove",
+          "zh": "拳击手套",
+          "tier": 1,
+          "price": 18,
+          "stats": [
+            "+1 Melee Damage",
+            "+3 Knockback"
+          ],
+          "why": "+1 近战 +3 击退，前期补充"
+        },
+        {
+          "id": "item_goat_skull",
+          "zh": "山羊头骨",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "+3 Melee Damage",
+            "-2 % Crit Chance"
+          ],
+          "why": "+3 近战，便宜（-2% 暴击，本套不靠暴击）"
+        },
+        {
+          "id": "item_little_muscley_dude",
+          "zh": "肌肉小子",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+3 Melee Damage",
+            "+5 Max HP",
+            "-15 Range"
+          ],
+          "why": "+3 近战 +5 最大生命（-15 范围，近战可接受）"
+        },
+        {
+          "id": "item_defective_steroids",
+          "zh": "有缺陷的增强剂",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+2 Max HP",
+            "+2 Melee Damage",
+            "-3 % Attack Speed"
+          ],
+          "why": "+2 最大生命 +2 近战（-3% 攻速，前期过渡）"
+        },
+        {
+          "id": "item_coffee",
+          "zh": "咖啡",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+10 % Attack Speed",
+            "-2 % Damage"
+          ],
+          "why": "+10% 攻速，攻速是本套第一属性（-2% 伤害）"
+        },
+        {
+          "id": "item_gummy_berserker",
+          "zh": "软糖狂战士",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "+5 % Attack Speed",
+            "+25 Range",
+            "-1 Armor"
+          ],
+          "why": "+5% 攻速 +25 范围（-1 护甲）"
+        },
+        {
+          "id": "item_little_frog",
+          "zh": "小青蛙",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+20% pickup range",
+            "+10 Harvesting",
+            "-3 % Dodge"
+          ],
+          "why": "前期 +10 收获 +20% 拾取（-3% 闪避）"
+        },
+        {
+          "id": "item_scar",
+          "zh": "疤痕",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "+20 % XP Gain",
+            "-8 Range"
+          ],
+          "why": "前期 +20% 经验（-8 范围，树枝近战不太依赖范围）"
+        },
+        {
+          "id": "item_leather_vest",
+          "zh": "皮革背心",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+2 Armor",
+            "+6 % Dodge",
+            "-3 Max HP"
+          ],
+          "why": "+2 护甲 +6% 闪避（-3 最大生命）"
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "label": "可选 / 情境",
+      "items": [
+        {
+          "id": "item_focus",
+          "zh": "焦点",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "+30 % Damage",
+            "-3 % Attack Speed for every different weapon you have"
+          ],
+          "why": "+30% 伤害，但每 1 种不同武器 -3% 攻速；6 根同家族树枝若按 1 种武器计数则净赚，需实测确认计数口径"
+        },
+        {
+          "id": "item_medal",
+          "zh": "勋章",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+3 Max HP",
+            "+3 % Damage",
+            "+1 Armor",
+            "+3 % Speed",
+            "-4 % Crit Chance"
+          ],
+          "why": "+3 最大生命 +3% 伤害 +1 护甲 +3% 速度（-4% 暴击）"
+        },
+        {
+          "id": "item_adrenaline",
+          "zh": "肾上腺素",
+          "tier": 3,
+          "price": 60,
+          "stats": [
+            "+5 % Dodge",
+            "50% chance to heal 5 HP when dodging an attack"
+          ],
+          "why": "+5% 闪避，闪避 50% 回 5 血"
+        },
+        {
+          "id": "item_fertilizer",
+          "zh": "肥料",
+          "tier": 1,
+          "price": 15,
+          "stats": [
+            "+8 Harvesting",
+            "-1 Melee Damage"
+          ],
+          "why": "前期 +8 收获（-1 近战），前期可拿、后期不再入"
+        },
+        {
+          "id": "item_plant",
+          "zh": "植物",
+          "tier": 1,
+          "price": 15,
+          "stats": [
+            "+3 HP Regeneration",
+            "-1 % Life Steal"
+          ],
+          "why": "+3 生命再生（-1% 吸血，后期吸血高时再评估）"
+        }
+      ]
+    }
+  ],
+  "avoid_items": [
+    {
+      "id": "item_lens",
+      "zh": "镜片",
+      "tier": 1,
+      "price": 20,
+      "stats": [
+        "+1 Ranged Damage",
+        "-5 Range"
+      ],
+      "why": "+1 远程 -5 范围，远程属性无收益"
+    },
+    {
+      "id": "item_heavy_bullets",
+      "zh": "重型子弹",
+      "tier": 4,
+      "price": 100,
+      "stats": [
+        "+5 Ranged Damage",
+        "+10 % Damage",
+        "+10 Range",
+        "-5 % Attack Speed",
+        "-5 % Crit Chance"
+      ],
+      "why": "远程向增伤，近战吃不到"
+    },
+    {
+      "id": "item_pumpkin",
+      "zh": "南瓜",
+      "tier": 2,
+      "price": 40,
+      "stats": [
+        "+15% Piercing Damage. Can't go above base damage",
+        "-2 % Damage"
+      ],
+      "why": "穿透向，近战树枝吃不到"
+    },
+    {
+      "id": "item_ball_and_chain",
+      "zh": "链球",
+      "tier": 3,
+      "price": 75,
+      "stats": [
+        "+15 % Damage",
+        "+3 Armor",
+        "+5 Knockback",
+        "-3 % Speed",
+        "Weapons have a minimum cooldown of 0.75 seconds between attacks"
+      ],
+      "why": "+15% 伤害 +3 护甲但武器最小攻击间隔 0.75 秒，直接废掉树枝 0.5 秒一撃"
+    },
+    {
+      "id": "item_gnome",
+      "zh": "地精",
+      "tier": 4,
+      "price": 100,
+      "stats": [
+        "+10 Melee Damage",
+        "+10 Elemental Damage",
+        "-20 Range",
+        "-20% pickup range"
+      ],
+      "why": "+10 近战 +10 元素但 -20 范围 -20% 拾取，近战范围与拾取都重要"
+    },
+    {
+      "id": "item_glass_cannon",
+      "zh": "玻璃大炮",
+      "tier": 3,
+      "price": 75,
+      "stats": [
+        "+25 % Damage",
+        "-3 Armor"
+      ],
+      "why": "+25% 伤害 -3 护甲，近战贴脸负护甲风险过高"
+    }
+  ],
+  "shop_rules": [
+    "每一波商店/刷新优先找树枝；看到树枝就拿（除非已是 6 根红）。缺数量时优先凑 6 根 1–2 级，再考虑合成高品质——6 根 1 级（每根 28 伤）> 1 根 4 级（12 伤）。",
+    "刷新只用于找树枝或关键攻速道具；不用为了道具把材料刷空。",
+    "前 8 波可顺手拿收获道具（肥料/小青蛙/疤痕）；第 9 波起专注攻速、近战伤害、吸血与护甲。",
+    "武器 6 格全给树枝，不买第 7 种武器；注意短木棍、刺棍、火把不会给树枝叠伤，别让模型误认为“同原始就能叠”。"
+  ],
+  "sources": [
+    {
+      "title": "豌豆荚 – 全能者 D5 六树枝流攻略",
+      "url": "https://m.wandoujia.com/apps/8344746/4834839235061881981.html"
+    },
+    {
+      "title": "Steam 指南 – Brotato Danger 5 Runs and Tips（全角色）",
+      "url": "http://www.shturl.cc/031635db77fed1082b0ed2fe890db5e5"
+    },
+    {
+      "title": "Brotato Wiki – Weapon Classes（Primitive 套装与武器列表）",
+      "url": "https://brotato.wiki.spellsandguns.com/Weapon_class"
+    },
+    {
+      "title": "JustGameGuides – Weapon Classes and Set Bonuses",
+      "url": "https://justgameguides.com/game/brotato/weapon-classes"
+    }
+  ]
+}

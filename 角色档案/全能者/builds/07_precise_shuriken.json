@@ -1,0 +1,648 @@
+{
+  "schema_version": 1,
+  "id": "precise_shuriken",
+  "name": "手里剑暴击流（精准弹射）",
+  "character": "character_well_rounded",
+  "character_zh": "全能者",
+  "archetype": "ranged",
+  "tags": [
+    "远程",
+    "精准",
+    "暴击",
+    "弹射",
+    "吃近战伤害"
+  ],
+  "difficulty": "中等（属性吃错会废）",
+  "summary": "手里剑是远程武器但按近战伤害缩放（1–4 级 0.25→0.5），自带 35–45% 暴击率、暴击 x1.5 并弹射 1–4 次；精准 6 件 +15% 暴击率。堆暴击率 + 近战伤害 + 攻速，配合海盗眼罩暴击穿透、狩猎战利品暴击掉材料、巨型带暴击百分比伤害。",
+  "core_idea": "不要把远程伤害当主属性：手里剑 scaling 是 stat_melee_damage，远程伤害对它无效。暴击率越高弹射越频繁（每次暴击 +1 弹射，4 级最多 4 次），所以暴击率、攻速、近战伤害是三角。精准套装 6 件 +15% 暴击率；可混 2 把利爪/小刀同属精准，既吃近战伤害又补近身。",
+  "stat_priorities": [
+    {
+      "stat": "stat_crit_chance",
+      "label": "暴击率",
+      "priority": 1,
+      "phase": "全程",
+      "target": "80–100%+",
+      "note": "手里剑 35–45% 基础 + 精准套装 +15%；暴击触发弹射"
+    },
+    {
+      "stat": "stat_melee_damage",
+      "label": "近战伤害",
+      "priority": 2,
+      "phase": "全程",
+      "target": "主输出",
+      "note": "手里剑 0.25–0.5 近战缩放（属性面板写近战伤害）"
+    },
+    {
+      "stat": "stat_attack_speed",
+      "label": "攻速",
+      "priority": 3,
+      "phase": "前期起",
+      "target": "40–60%+",
+      "note": "0.50–0.67 秒一发，暴击弹射流核心"
+    },
+    {
+      "stat": "stat_percent_damage",
+      "label": "伤害 %",
+      "priority": 4,
+      "phase": "全程",
+      "target": "随缘",
+      "note": "通用乘区"
+    },
+    {
+      "stat": "stat_max_hp",
+      "label": "最大生命",
+      "priority": 5,
+      "phase": "中期",
+      "target": "80–100",
+      "note": "远程位需要血量容错"
+    },
+    {
+      "stat": "stat_dodge",
+      "label": "闪避",
+      "priority": 6,
+      "phase": "后期",
+      "target": "40–60%",
+      "note": "配合吸血/护甲"
+    },
+    {
+      "stat": "stat_lifesteal",
+      "label": "吸血",
+      "priority": 7,
+      "phase": "后期",
+      "target": "5–10%",
+      "note": "续航"
+    },
+    {
+      "stat": "stat_armor",
+      "label": "护甲",
+      "priority": 8,
+      "phase": "后期",
+      "target": "8–10",
+      "note": "后期承伤"
+    }
+  ],
+  "sets": [
+    {
+      "set": "set_precise",
+      "name": "精准 / Precise",
+      "target_count": 6,
+      "bonus_at_target": "6 件：+15% 暴击率",
+      "ladder": "2/3/4/5/6 件：+3/+6/+9/+12/+15% 暴击率",
+      "note": "手里剑、小刀、利爪、尖牙、十字弓、狙击手枪、冰锥、雷光刀、剪刀均属精准"
+    }
+  ],
+  "weapon_progression": [
+    {
+      "phase": "开局（1–3 波）",
+      "weapons": [
+        {
+          "id": "weapon_shuriken",
+          "zh": "手里剑",
+          "tier": 1,
+          "count": 1,
+          "role": "核心",
+          "note": "1 级 7 伤、暴击 35%、0.67 秒一发"
+        }
+      ],
+      "note": "若没出就 knife_1 过渡（同为精准、吃近战）"
+    },
+    {
+      "phase": "前期（4–8 波）",
+      "weapons": [
+        {
+          "id": "weapon_shuriken",
+          "zh": "手里剑",
+          "tier": 2,
+          "count": 3,
+          "role": "核心"
+        },
+        {
+          "id": "weapon_knife",
+          "zh": "小刀",
+          "tier": 2,
+          "count": 1,
+          "role": "近身补位 / 精准"
+        }
+      ],
+      "note": "尽快凑 4 把精准吃 +9% 暴击；同款优先合成"
+    },
+    {
+      "phase": "中期（9–14 波）",
+      "weapons": [
+        {
+          "id": "weapon_shuriken",
+          "zh": "手里剑",
+          "tier": 3,
+          "count": 4,
+          "role": "核心"
+        },
+        {
+          "id": "weapon_knife",
+          "zh": "小刀",
+          "tier": 3,
+          "count": 1,
+          "role": "近身 / 吸血"
+        },
+        {
+          "id": "weapon_claw",
+          "zh": "利爪",
+          "tier": 3,
+          "count": 1,
+          "role": "精准+徒手",
+          "note": "吃攻速/近战，0.13 秒一击"
+        }
+      ],
+      "note": "补墨镜/触手/毒性补品堆暴击；海盗眼罩让暴击再穿透"
+    },
+    {
+      "phase": "后期（15–20 波）",
+      "weapons": [
+        {
+          "id": "weapon_shuriken",
+          "zh": "手里剑",
+          "tier": 4,
+          "count": 6,
+          "role": "核心",
+          "note": "4 级 15 伤、暴击 45%、暴击弹射 4 次"
+        }
+      ],
+      "note": "6 手里剑吃满 +15% 暴击；也可 4 手里剑 + 2 利爪/小刀保留精准 6 件"
+    }
+  ],
+  "final_loadout": [
+    {
+      "id": "weapon_shuriken",
+      "zh": "手里剑",
+      "tier": 4,
+      "count": 6,
+      "role": "核心输出（精准 6 件）",
+      "sets": [
+        "precise"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 105,
+        "damage": 15,
+        "cooldown_frames": 30,
+        "crit_chance": 0.45,
+        "range": 350,
+        "scaling": [
+          "melee_damagex0.5"
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "4+2 近身版",
+      "changes": [
+        {
+          "id": "weapon_claw",
+          "zh": "利爪",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把手里剑"
+        }
+      ],
+      "note": "利爪 unarmed+precise：0.05 秒一击、吃攻速 0.3+近战 0.5，补手里剑近身空档，同时保留精准 6 件"
+    },
+    {
+      "name": "2 尖牙吸血版",
+      "changes": [
+        {
+          "id": "weapon_sharp_tooth",
+          "zh": "尖牙",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把手里剑"
+        }
+      ],
+      "note": "尖牙 0.5 近战+1.0 吸血缩放，把吸血转输出；精准+原始双套装"
+    }
+  ],
+  "item_priorities": [
+    {
+      "priority": "S",
+      "label": "核心",
+      "items": [
+        {
+          "id": "item_gummy_berserker",
+          "zh": "软糖狂战士",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "+5 % Attack Speed",
+            "+25 Range",
+            "-1 Armor"
+          ],
+          "why": "+5% 攻速 +25 范围，攻速暴击流最稳白装"
+        },
+        {
+          "id": "item_poisonous_tonic",
+          "zh": "毒性补品",
+          "tier": 3,
+          "price": 80,
+          "stats": [
+            "+10 % Attack Speed",
+            "+5 % Crit Chance",
+            "+15 Range",
+            "-2 HP Regeneration"
+          ],
+          "why": "+10% 攻速 +5% 暴击 +15 范围，三属性全吃（-2 生命再生）"
+        },
+        {
+          "id": "item_coffee",
+          "zh": "咖啡",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+10 % Attack Speed",
+            "-2 % Damage"
+          ],
+          "why": "+10% 攻速（-2% 伤害）"
+        },
+        {
+          "id": "item_big_arms",
+          "zh": "巨臂",
+          "tier": 4,
+          "price": 105,
+          "stats": [
+            "+12 Melee Damage",
+            "+6 Ranged Damage",
+            "+3 Knockback",
+            "-3 % Attack Speed",
+            "-3 % Speed"
+          ],
+          "why": "+12 近战 +6 远程 +3 击退，手里剑吃近战所以是巨额面板（-3% 攻速/速度）"
+        },
+        {
+          "id": "item_tentacle",
+          "zh": "触手",
+          "tier": 2,
+          "price": 35,
+          "stats": [
+            "+3 % Crit Chance",
+            "+20% chance to heal 1 HP when killing an enemy with a critical hit"
+          ],
+          "why": "+3% 暴击；暴击击杀 20% 回 1 血"
+        },
+        {
+          "id": "item_giant_belt",
+          "zh": "巨型带",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "Critical hits deal 10% of an enemy’s current health as bonus damage (1% for bosses and elites)"
+          ],
+          "why": "暴击额外造成敌人当前生命 10% 伤害（Boss/精英 1%）"
+        },
+        {
+          "id": "item_eyepatch",
+          "zh": "海盗眼罩",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "Projectiles get +1 piercing on critical hit",
+            "+3 % Crit Chance",
+            "-10% Accuracy"
+          ],
+          "why": "暴击时弹丸 +1 穿透 +3% 暴击，与暴击弹射叠加"
+        },
+        {
+          "id": "item_hunting_trophy",
+          "zh": "狩猎战利品",
+          "tier": 3,
+          "price": 55,
+          "stats": [
+            "33% chance to gain 1 material when killing an enemy with a critical hit"
+          ],
+          "why": "暴击击杀 33% 掉 1 材料，经济滚雪球"
+        },
+        {
+          "id": "item_mastery",
+          "zh": "精湛技艺",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+6 Melee Damage",
+            "-3 Ranged Damage"
+          ],
+          "why": "+6 近战（-3 远程，本套不吃远程）"
+        },
+        {
+          "id": "item_sunglasses",
+          "zh": "墨镜",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+10 % Crit Chance",
+            "-1 Armor"
+          ],
+          "why": "+10% 暴击（-1 护甲）"
+        }
+      ]
+    },
+    {
+      "priority": "A",
+      "label": "高价值",
+      "items": [
+        {
+          "id": "item_insanity",
+          "zh": "精神异常",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+6 % Crit Chance",
+            "-3 % Damage"
+          ],
+          "why": "+6% 暴击（-3% 伤害）"
+        },
+        {
+          "id": "item_night_goggles",
+          "zh": "夜视镜",
+          "tier": 4,
+          "price": 95,
+          "stats": [
+            "+15 % Crit Chance",
+            "+50 Range",
+            "-3 Max HP",
+            "-1 Armor"
+          ],
+          "why": "+15% 暴击 +50 范围（-3 最大生命 -1 护甲）"
+        },
+        {
+          "id": "item_claw_tree",
+          "zh": "利爪树",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+1 Melee Damage",
+            "+3 % Crit Chance",
+            "-1 Max HP"
+          ],
+          "why": "+1 近战 +3% 暴击（-1 最大生命）"
+        },
+        {
+          "id": "item_statue",
+          "zh": "雕像",
+          "tier": 3,
+          "price": 60,
+          "stats": [
+            "+40 % Attack Speed while standing still",
+            "-10 % Speed"
+          ],
+          "why": "站定 +40% 攻速；远程站桩输出时收益高（-10% 速度）"
+        },
+        {
+          "id": "item_whetstone",
+          "zh": "磨刀石",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+4 % Life Steal",
+            "-3 Knockback"
+          ],
+          "why": "+4% 吸血（-3 击退）"
+        },
+        {
+          "id": "item_cape",
+          "zh": "斗篷",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "+5 % Life Steal",
+            "+20 % Dodge",
+            "-2 Melee Damage",
+            "-2 Ranged Damage",
+            "-2 Elemental Damage"
+          ],
+          "why": "+5% 吸血 +20% 闪避（扣 2 近战也会扣手里剑伤害，缺生存才拿）"
+        },
+        {
+          "id": "item_leather_vest",
+          "zh": "皮革背心",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+2 Armor",
+            "+6 % Dodge",
+            "-3 Max HP"
+          ],
+          "why": "+2 护甲 +6% 闪避（-3 最大生命）"
+        },
+        {
+          "id": "item_bandana",
+          "zh": "头巾",
+          "tier": 3,
+          "price": 75,
+          "stats": [
+            "Projectiles pierce through 1 additional target",
+            "-10 % Damage"
+          ],
+          "why": "弹丸穿透 +1（-10% 伤害）；暴击弹射外再叠穿透"
+        },
+        {
+          "id": "item_ricochet",
+          "zh": "跳弹",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "Your projectiles gain +1 bounce",
+            "-25 % Damage"
+          ],
+          "why": "弹丸 +1 弹跳（-25% 伤害）；弹射次数多时收益被稀释，前期可拿来打工"
+        },
+        {
+          "id": "item_medal",
+          "zh": "勋章",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+3 Max HP",
+            "+3 % Damage",
+            "+1 Armor",
+            "+3 % Speed",
+            "-4 % Crit Chance"
+          ],
+          "why": "+3 最大生命 +3% 伤害 +1 护甲 +3% 速度（-4% 暴击，注意扣暴击）"
+        },
+        {
+          "id": "item_blood_leech",
+          "zh": "血蛭",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+2 % Life Steal",
+            "+2 HP Regeneration",
+            "-3 Harvesting"
+          ],
+          "why": "+2% 吸血 +2 生命再生（-3 收获）"
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "label": "可选 / 情境",
+      "items": [
+        {
+          "id": "item_saltwater",
+          "zh": "盐水",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+2 Melee Damage",
+            "+3 % Attack Speed",
+            "+10 % Speed for 3 seconds when you take damage",
+            "-1 Elemental Damage"
+          ],
+          "why": "+2 近战 +3% 攻速（-1 元素）"
+        },
+        {
+          "id": "item_boxing_glove",
+          "zh": "拳击手套",
+          "tier": 1,
+          "price": 18,
+          "stats": [
+            "+1 Melee Damage",
+            "+3 Knockback"
+          ],
+          "why": "+1 近战 +3 击退"
+        },
+        {
+          "id": "item_little_muscley_dude",
+          "zh": "肌肉小子",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+3 Melee Damage",
+            "+5 Max HP",
+            "-15 Range"
+          ],
+          "why": "+3 近战 +5 最大生命（-15 范围）"
+        },
+        {
+          "id": "item_riposte",
+          "zh": "反击",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+2 Melee Damage",
+            "100% chance to deal 1 (300%) damage to an enemy when dodging their attack"
+          ],
+          "why": "+2 近战；闪避后 100% 反击 300% 伤害，闪避流可选"
+        },
+        {
+          "id": "item_adrenaline",
+          "zh": "肾上腺素",
+          "tier": 3,
+          "price": 60,
+          "stats": [
+            "+5 % Dodge",
+            "50% chance to heal 5 HP when dodging an attack"
+          ],
+          "why": "+5% 闪避，闪避 50% 回 5 血"
+        }
+      ]
+    }
+  ],
+  "avoid_items": [
+    {
+      "id": "item_heavy_bullets",
+      "zh": "重型子弹",
+      "tier": 4,
+      "price": 100,
+      "stats": [
+        "+5 Ranged Damage",
+        "+10 % Damage",
+        "+10 Range",
+        "-5 % Attack Speed",
+        "-5 % Crit Chance"
+      ],
+      "why": "+5 远程对本体无效，且 -5% 攻速 -5% 暴击，双重负作用"
+    },
+    {
+      "id": "item_scope",
+      "zh": "瞄准镜",
+      "tier": 2,
+      "price": 48,
+      "stats": [
+        "+2 Ranged Damage",
+        "+25 Range",
+        "-7 % Attack Speed"
+      ],
+      "why": "+2 远程 +25 范围 -7% 攻速，远程属性浪费且扣攻速"
+    },
+    {
+      "id": "item_lens",
+      "zh": "镜片",
+      "tier": 1,
+      "price": 20,
+      "stats": [
+        "+1 Ranged Damage",
+        "-5 Range"
+      ],
+      "why": "+1 远程，手里剑不吃远程伤害"
+    },
+    {
+      "id": "item_feather",
+      "zh": "羽毛",
+      "tier": 1,
+      "price": 18,
+      "stats": [
+        "+1 Ranged Damage",
+        "+3 % Dodge",
+        "-3 % XP Gain"
+      ],
+      "why": "+1 远程 +3% 闪避 -3% 经验，价值低"
+    },
+    {
+      "id": "item_focus",
+      "zh": "焦点",
+      "tier": 4,
+      "price": 110,
+      "stats": [
+        "+30 % Damage",
+        "-3 % Attack Speed for every different weapon you have"
+      ],
+      "why": "+30% 伤害但按不同武器扣攻速；手里剑混 2 种精准武器会 -6% 攻速且扣暴击流节奏"
+    },
+    {
+      "id": "item_ball_and_chain",
+      "zh": "链球",
+      "tier": 3,
+      "price": 75,
+      "stats": [
+        "+15 % Damage",
+        "+3 Armor",
+        "+5 Knockback",
+        "-3 % Speed",
+        "Weapons have a minimum cooldown of 0.75 seconds between attacks"
+      ],
+      "why": "最小攻击间隔 0.75 秒，直接毁掉高攻速弹射"
+    }
+  ],
+  "shop_rules": [
+    "暴击率是第一优先：手里剑基础 35–45% + 精准 6 件 15% + 毒补品/触手/墨镜/夜视镜；尽量堆到 80–100%。",
+    "升级和道具一律优先“近战伤害”，不要给模型喂“远程伤害”权重；这是本构筑最容易犯的错。",
+    "商店看到手里剑/利爪/小刀就买；同款合并到 4 级再考虑换第 2 种精准。",
+    "第 10 波后补最大生命 80–100、护甲 8–10、闪避 40–60%；远程位不要站桩太久，雕像只在安全时用。"
+  ],
+  "sources": [
+    {
+      "title": "Brotato Wiki – Shuriken / Precise 机制与 Crazy 6 手里剑思路",
+      "url": "https://www.metabrotato.com/weapons/shuriken"
+    },
+    {
+      "title": "MetaBrotato – Shuriken 武器页（暴击弹射与道具推荐）",
+      "url": "https://www.metabrotato.com/weapons/shuriken"
+    },
+    {
+      "title": "Brotato Wiki – Weapon Classes（Precise 套装 +15% 暴击）",
+      "url": "https://brotato.wiki.spellsandguns.com/Weapon_class"
+    },
+    {
+      "title": "本地《全能者构筑指南》– 属性与缩放说明",
+      "url": "D:\\game\\角色档案\\全能者\\构筑指南.md"
+    }
+  ]
+}

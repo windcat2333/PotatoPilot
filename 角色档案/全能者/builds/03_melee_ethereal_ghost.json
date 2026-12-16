@@ -1,0 +1,644 @@
+{
+  "schema_version": 1,
+  "id": "melee_ethereal_ghost",
+  "name": "虚灵成长（幽魂燧石/斧/节杖）",
+  "character": "character_well_rounded",
+  "character_zh": "全能者",
+  "archetype": "hybrid",
+  "tags": [
+    "近战为主",
+    "虚灵",
+    "击杀成长",
+    "闪避"
+  ],
+  "difficulty": "中等",
+  "summary": "幽魂燧石叠攻速、幽魂斧叠百分比伤害、幽魂节杖叠最大生命；击杀越多成长越快。6 件虚灵给 +30% 闪避、-5 护甲，靠闪避+高血量+吸血站住，全能者没有额外减益。",
+  "core_idea": "三把虚灵武器每次击杀（每 20/18/16/12 杀）永久 +1 对应属性：燧石→攻速、斧→伤害%、节杖→最大生命。前期用便宜好合成的燧石滚雪球，中期补斧提升单发，后期可把 2 把换成节杖吃远程伤害加成与血量。虚灵套装扣护甲，所以道具要补护甲到 0 以上或走闪避+吸血路线。",
+  "stat_priorities": [
+    {
+      "stat": "stat_attack_speed",
+      "label": "攻速",
+      "priority": 1,
+      "phase": "前期起",
+      "target": "越高越好",
+      "note": "燧石成长也加攻速，滚雪球核心"
+    },
+    {
+      "stat": "stat_melee_damage",
+      "label": "近战伤害",
+      "priority": 2,
+      "phase": "全程",
+      "target": "主输出",
+      "note": "斧/燧石 1.0 近战缩放"
+    },
+    {
+      "stat": "stat_dodge",
+      "label": "闪避",
+      "priority": 3,
+      "phase": "中期",
+      "target": "上限 60%（虚灵套 +30%）",
+      "note": "虚灵套扣 5 护甲，闪避是第一防御"
+    },
+    {
+      "stat": "stat_max_hp",
+      "label": "最大生命",
+      "priority": 4,
+      "phase": "中期",
+      "target": "80–120",
+      "note": "节杖成长与高血量缓冲"
+    },
+    {
+      "stat": "stat_lifesteal",
+      "label": "吸血",
+      "priority": 5,
+      "phase": "中期",
+      "target": "8–12%",
+      "note": "贴脸续航；或主堆生命再生"
+    },
+    {
+      "stat": "stat_ranged_damage",
+      "label": "远程伤害",
+      "priority": 6,
+      "phase": "后期（带节杖时）",
+      "target": "可堆",
+      "note": "节杖 1.0 远程缩放；只在带 2 把以上节杖后值得投资"
+    },
+    {
+      "stat": "stat_percent_damage",
+      "label": "伤害 %",
+      "priority": 7,
+      "phase": "全程",
+      "target": "随缘",
+      "note": "斧成长即百分比伤害"
+    }
+  ],
+  "sets": [
+    {
+      "set": "set_ethereal",
+      "name": "虚灵 / Ethereal",
+      "target_count": 6,
+      "bonus_at_target": "6 件：+30% 闪避，-5 护甲",
+      "ladder": "2/3/4/5/6 件：+6/+12/+18/+24/+30% 闪避，-1/-2/-3/-4/-5 护甲",
+      "note": "2 件就已 +6% 闪避 -1 护甲；6 件时务必用道具把护甲补回正值"
+    }
+  ],
+  "weapon_progression": [
+    {
+      "phase": "开局（1–3 波）",
+      "weapons": [
+        {
+          "id": "weapon_ghost_flint",
+          "zh": "幽魂燧石",
+          "tier": 1,
+          "count": 1,
+          "role": "成长核心",
+          "note": "全能者可起手幽魂燧石；也可 ghost_axe 起手"
+        }
+      ],
+      "note": "优先燧石快速叠攻速；便宜且 0.67 秒冷却"
+    },
+    {
+      "phase": "前期（4–8 波）",
+      "weapons": [
+        {
+          "id": "weapon_ghost_flint",
+          "zh": "幽魂燧石",
+          "tier": 2,
+          "count": 2,
+          "role": "成长核心"
+        },
+        {
+          "id": "weapon_ghost_axe",
+          "zh": "幽魂斧",
+          "tier": 2,
+          "count": 1,
+          "role": "伤害成长"
+        }
+      ],
+      "note": "凑 3–4 把虚灵，尽量让燧石拿击杀（击杀归属决定成长）"
+    },
+    {
+      "phase": "中期（9–14 波）",
+      "weapons": [
+        {
+          "id": "weapon_ghost_flint",
+          "zh": "幽魂燧石",
+          "tier": 3,
+          "count": 3,
+          "role": "攻速成长"
+        },
+        {
+          "id": "weapon_ghost_axe",
+          "zh": "幽魂斧",
+          "tier": 3,
+          "count": 2,
+          "role": "伤害成长"
+        },
+        {
+          "id": "weapon_ghost_scepter",
+          "zh": "幽魂节杖",
+          "tier": 2,
+          "count": 1,
+          "role": "血量成长 / 远程"
+        }
+      ],
+      "note": "6 件虚灵开始 +30% 闪避；此时开始补护甲/血量防 -5 护甲被秒"
+    },
+    {
+      "phase": "后期（15–20 波）",
+      "weapons": [
+        {
+          "id": "weapon_ghost_axe",
+          "zh": "幽魂斧",
+          "tier": 4,
+          "count": 2,
+          "role": "主输出"
+        },
+        {
+          "id": "weapon_ghost_flint",
+          "zh": "幽魂燧石",
+          "tier": 4,
+          "count": 2,
+          "role": "攻速成长"
+        },
+        {
+          "id": "weapon_ghost_scepter",
+          "zh": "幽魂节杖",
+          "tier": 4,
+          "count": 2,
+          "role": "血量成长 / 远程输出"
+        }
+      ],
+      "note": "若远程伤害投资多，可改 3 节杖 + 2 斧 + 1 燧石；击杀成长后期已累积成巨大永久属性"
+    }
+  ],
+  "final_loadout": [
+    {
+      "id": "weapon_ghost_axe",
+      "zh": "幽魂斧",
+      "tier": 4,
+      "count": 2,
+      "role": "主输出 / 伤害成长",
+      "sets": [
+        "ethereal"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 149,
+        "damage": 40,
+        "cooldown_frames": 54,
+        "crit_chance": 0.03,
+        "range": 200,
+        "scaling": [
+          "melee_damagex1"
+        ]
+      }
+    },
+    {
+      "id": "weapon_ghost_flint",
+      "zh": "幽魂燧石",
+      "tier": 4,
+      "count": 2,
+      "role": "攻速成长",
+      "sets": [
+        "ethereal"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 105,
+        "damage": 20,
+        "cooldown_frames": 27,
+        "crit_chance": 0.03,
+        "range": 200,
+        "scaling": [
+          "melee_damagex1"
+        ]
+      }
+    },
+    {
+      "id": "weapon_ghost_scepter",
+      "zh": "幽魂节杖",
+      "tier": 4,
+      "count": 2,
+      "role": "血量成长 / 远程输出",
+      "sets": [
+        "ethereal"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 122,
+        "damage": 30,
+        "cooldown_frames": 38,
+        "crit_chance": 0.03,
+        "range": 450,
+        "scaling": [
+          "ranged_damagex1"
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "双节杖远程版",
+      "changes": [
+        {
+          "id": "weapon_ghost_scepter",
+          "zh": "幽魂节杖",
+          "tier": 4,
+          "count": 3,
+          "role": "替换 1 把燧石"
+        },
+        {
+          "id": "weapon_ghost_axe",
+          "zh": "幽魂斧",
+          "tier": 4,
+          "count": 1,
+          "role": "替换 1 把节杖"
+        }
+      ],
+      "note": "4 节杖 + 2 斧：主堆远程伤害与最大生命，适合中期拿到节杖且远程装多时"
+    },
+    {
+      "name": "单大镰高波动版",
+      "changes": [
+        {
+          "id": "weapon_scythe",
+          "zh": "大镰",
+          "tier": 4,
+          "count": 1,
+          "role": "替换 1 把幽魂斧",
+          "note": "传奇+虚灵，150 伤/极短冷却，吃近战+吸血缩放"
+        }
+      ],
+      "note": "只带 1 把传奇，避免传奇套装 -20 最大生命起跳；大镰输出高但攻速受吸血影响"
+    }
+  ],
+  "item_priorities": [
+    {
+      "priority": "S",
+      "label": "核心",
+      "items": [
+        {
+          "id": "item_cape",
+          "zh": "斗篷",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "+5 % Life Steal",
+            "+20 % Dodge",
+            "-2 Melee Damage",
+            "-2 Ranged Damage",
+            "-2 Elemental Damage"
+          ],
+          "why": "+5% 吸血 +20% 闪避，与虚灵套完美叠加"
+        },
+        {
+          "id": "item_blood_leech",
+          "zh": "血蛭",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+2 % Life Steal",
+            "+2 HP Regeneration",
+            "-3 Harvesting"
+          ],
+          "why": "+2% 吸血 +2 生命再生（-3 收获，中期无痛）"
+        },
+        {
+          "id": "item_whetstone",
+          "zh": "磨刀石",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+4 % Life Steal",
+            "-3 Knockback"
+          ],
+          "why": "+4% 吸血，贴脸续航"
+        },
+        {
+          "id": "item_adrenaline",
+          "zh": "肾上腺素",
+          "tier": 3,
+          "price": 60,
+          "stats": [
+            "+5 % Dodge",
+            "50% chance to heal 5 HP when dodging an attack"
+          ],
+          "why": "+5% 闪避；闪避成功 50% 回 5 血"
+        },
+        {
+          "id": "item_triangle_of_power",
+          "zh": "三角之力",
+          "tier": 3,
+          "price": 65,
+          "stats": [
+            "+20 % Damage",
+            "+1 Armor",
+            "-2 % Damage when you take damage until the end of the wave"
+          ],
+          "why": "+20% 伤害 +1 护甲"
+        },
+        {
+          "id": "item_power_generator",
+          "zh": "发电机",
+          "tier": 3,
+          "price": 65,
+          "stats": [
+            "+1 % Damage for every permanent 1 % Speed you have",
+            "-5 % Damage"
+          ],
+          "why": "每 1% 速度 +1% 伤害；全能者 +5% 速度且近战要移速"
+        },
+        {
+          "id": "item_mastery",
+          "zh": "精湛技艺",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+6 Melee Damage",
+            "-3 Ranged Damage"
+          ],
+          "why": "+6 近战（-3 远程对近战主输出可接受）"
+        },
+        {
+          "id": "item_leather_vest",
+          "zh": "皮革背心",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+2 Armor",
+            "+6 % Dodge",
+            "-3 Max HP"
+          ],
+          "why": "+2 护甲 +6% 闪避，直接抵消虚灵套扣护甲"
+        }
+      ]
+    },
+    {
+      "priority": "A",
+      "label": "高价值",
+      "items": [
+        {
+          "id": "item_little_muscley_dude",
+          "zh": "肌肉小子",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+3 Melee Damage",
+            "+5 Max HP",
+            "-15 Range"
+          ],
+          "why": "+3 近战 +5 最大生命（-15 范围）"
+        },
+        {
+          "id": "item_saltwater",
+          "zh": "盐水",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+2 Melee Damage",
+            "+3 % Attack Speed",
+            "+10 % Speed for 3 seconds when you take damage",
+            "-1 Elemental Damage"
+          ],
+          "why": "+2 近战 +3% 攻速（-1 元素）"
+        },
+        {
+          "id": "item_gummy_berserker",
+          "zh": "软糖狂战士",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "+5 % Attack Speed",
+            "+25 Range",
+            "-1 Armor"
+          ],
+          "why": "+5% 攻速 +25 范围（-1 护甲，已有护甲后再拿）"
+        },
+        {
+          "id": "item_coffee",
+          "zh": "咖啡",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+10 % Attack Speed",
+            "-2 % Damage"
+          ],
+          "why": "+10% 攻速（-2% 伤害）"
+        },
+        {
+          "id": "item_big_arms",
+          "zh": "巨臂",
+          "tier": 4,
+          "price": 105,
+          "stats": [
+            "+12 Melee Damage",
+            "+6 Ranged Damage",
+            "+3 Knockback",
+            "-3 % Attack Speed",
+            "-3 % Speed"
+          ],
+          "why": "+12 近战 +6 远程（-3% 攻速/速度）"
+        },
+        {
+          "id": "item_tentacle",
+          "zh": "触手",
+          "tier": 2,
+          "price": 35,
+          "stats": [
+            "+3 % Crit Chance",
+            "+20% chance to heal 1 HP when killing an enemy with a critical hit"
+          ],
+          "why": "+3% 暴击，暴击击杀 20% 回 1 血"
+        },
+        {
+          "id": "item_metal_plate",
+          "zh": "金属板",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+2 Armor",
+            "-3 % Damage"
+          ],
+          "why": "+2 护甲（-3% 伤害），补虚灵套负护甲"
+        },
+        {
+          "id": "item_grinds_magical_leaf",
+          "zh": "Grind的魔法绿叶",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "+3 Max HP at the end of a wave",
+            "+1 HP Regeneration at the end of a wave",
+            "+1 % Life Steal at the end of a wave"
+          ],
+          "why": "每波结束 +3 最大生命 +1 再生 +1% 吸血，成长向"
+        },
+        {
+          "id": "item_medal",
+          "zh": "勋章",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+3 Max HP",
+            "+3 % Damage",
+            "+1 Armor",
+            "+3 % Speed",
+            "-4 % Crit Chance"
+          ],
+          "why": "+3 最大生命 +3% 伤害 +1 护甲 +3% 速度（-4% 暴击）"
+        },
+        {
+          "id": "item_bat",
+          "zh": "蝙蝠",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+2 % Life Steal",
+            "-2 Harvesting"
+          ],
+          "why": "+2% 吸血（-2 收获）"
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "label": "可选 / 情境",
+      "items": [
+        {
+          "id": "item_ghost_outfit",
+          "zh": "幽灵服",
+          "tier": 3,
+          "price": 80,
+          "stats": [
+            "Dodge is capped at 70%",
+            "+10% Dodge",
+            "-5% Speed",
+            "-3 Armor"
+          ],
+          "why": "闪避上限提到 70%、+10% 闪避，但 -3 护甲且 -5% 速度；虚灵套后总计 -8 护甲，仅在护甲已补足、闪避接近上限时考虑"
+        },
+        {
+          "id": "item_fresh_meat",
+          "zh": "鲜肉",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "+2 % Life Steal",
+            "-1 HP Regeneration"
+          ],
+          "why": "+2% 吸血（-1 生命再生）"
+        },
+        {
+          "id": "item_plant",
+          "zh": "植物",
+          "tier": 1,
+          "price": 15,
+          "stats": [
+            "+3 HP Regeneration",
+            "-1 % Life Steal"
+          ],
+          "why": "+3 生命再生（-1% 吸血）"
+        },
+        {
+          "id": "item_robot_arm",
+          "zh": "机械臂",
+          "tier": 4,
+          "price": 100,
+          "stats": [
+            "+3 Melee Damage at the end of a wave",
+            "+3 Engineering at the end of a wave",
+            "-1 Max HP at the end of a wave"
+          ],
+          "why": "每波结束 +3 近战 +3 工程 -1 最大生命，成长向可拿"
+        },
+        {
+          "id": "item_bloody_hand",
+          "zh": "血淋淋的手",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "+10 % Life Steal",
+            "+2 % Damage for every 1 % Life Steal you have",
+            "You take 1 damage per second (does not give invulnerability time)"
+          ],
+          "why": "+10% 吸血；每 1% 吸血 +2% 伤害；每秒自伤 1——吸血高时伤害爆炸，但需血量/回复兜底"
+        }
+      ]
+    }
+  ],
+  "avoid_items": [
+    {
+      "id": "item_barricade",
+      "zh": "路障",
+      "tier": 3,
+      "price": 75,
+      "stats": [
+        "+3 Knockback",
+        "+8 Armor while standing still",
+        "-5 % Speed"
+      ],
+      "why": "站定才 +8 护甲 -5% 速度，虚灵近战需要走位"
+    },
+    {
+      "id": "item_glass_cannon",
+      "zh": "玻璃大炮",
+      "tier": 3,
+      "price": 75,
+      "stats": [
+        "+25 % Damage",
+        "-3 Armor"
+      ],
+      "why": "+25% 伤害 -3 护甲，虚灵套已 -5 护甲"
+    },
+    {
+      "id": "item_heavy_bullets",
+      "zh": "重型子弹",
+      "tier": 4,
+      "price": 100,
+      "stats": [
+        "+5 Ranged Damage",
+        "+10 % Damage",
+        "+10 Range",
+        "-5 % Attack Speed",
+        "-5 % Crit Chance"
+      ],
+      "why": "远程向且扣攻速/暴击，近战成长流不划算"
+    },
+    {
+      "id": "item_stone_skin",
+      "zh": "石头皮肤",
+      "tier": 3,
+      "price": 85,
+      "stats": [
+        "+1 Max HP for every permanent 1 Armor you have",
+        "-6 % Attack Speed"
+      ],
+      "why": "+1 血/护甲但 -6% 攻速；本套主堆闪避而非护甲，攻速惩罚重"
+    }
+  ],
+  "shop_rules": [
+    "前期优先买燧石/斧的同款合成；让燧石拿击杀，攻速成长越早越快。",
+    "6 件虚灵后立即检查护甲：负护甲会让所有受伤放大，优先补 2–3 件护甲装或皮革背心。",
+    "中期补闪避到 50–60%，同时拿吸血/生命再生；第 13 波后开始拿最大生命。",
+    "不要同时合成 2 把以上传奇武器（传奇套装 -20 最大生命起）。"
+  ],
+  "sources": [
+    {
+      "title": "Brotato Builds – Ghost 配装（Ghost Flint/Ethereal 核心）",
+      "url": "https://brotato-builds.com/builds/Ghost"
+    },
+    {
+      "title": "number13 – Brotato Ghost Build",
+      "url": "https://en.number13.de/brotato-ghost-build/"
+    },
+    {
+      "title": "本地《全能者构筑指南》– 虚灵套装与成长说明",
+      "url": "D:\\game\\角色档案\\全能者\\构筑指南.md"
+    },
+    {
+      "title": "JustGameGuides – Weapon Classes and Set Bonuses",
+      "url": "https://justgameguides.com/game/brotato/weapon-classes"
+    }
+  ]
+}

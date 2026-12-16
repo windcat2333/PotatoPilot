@@ -1,0 +1,776 @@
+{
+  "schema_version": 1,
+  "id": "unarmed_fist",
+  "name": "徒手连击（拳/强拳/利爪）",
+  "character": "character_well_rounded",
+  "character_zh": "全能者",
+  "archetype": "melee",
+  "tags": [
+    "近战",
+    "徒手",
+    "高攻速",
+    "闪避",
+    "短手"
+  ],
+  "difficulty": "中等（手短怕远程）",
+  "summary": "拳（Fist）4 级 64 伤、0.03 秒一击，近战 1.0 缩放；强拳（强拳/爆炸 80 伤）清群，利爪/烈焰指虎吃攻速与属性；徒手 6 件 +15% 闪避。贴脸爆发极高，但 150 射程需要高移速、击退、闪避/吸血/护甲保命。",
+  "core_idea": "拳是游戏里极限攻速近战（1 级 13 帧 → 4 级 2 帧），近战伤害乘区吃满；强拳（unarmed+explosive）4 级 80 伤 + 爆炸范围，补清群；烈焰黄铜指虎（unarmed+fire）4 级 80 伤 + 燃烧；利爪（unarmed+precise）4 级 25 伤、0.05 秒一击，按攻速 0.3+近战 0.5 缩放。6 徒手 +15% 闪避是防御底盘，配合肾上腺素/斗篷/皮革背心把闪避拉满，靠吸血/护甲和击退避免被近身怪堆死。",
+  "stat_priorities": [
+    {
+      "stat": "stat_melee_damage",
+      "label": "近战伤害",
+      "priority": 1,
+      "phase": "全程",
+      "target": "主输出",
+      "note": "拳/强拳 1.0 近战缩放"
+    },
+    {
+      "stat": "stat_attack_speed",
+      "label": "攻速",
+      "priority": 2,
+      "phase": "前期起",
+      "target": "越高越好",
+      "note": "拳/强拳 4 级 0.03 秒；利爪吃攻速 0.3 缩放"
+    },
+    {
+      "stat": "stat_dodge",
+      "label": "闪避",
+      "priority": 3,
+      "phase": "中期",
+      "target": "上限 60%（徒手 +15%）",
+      "note": "手短近战第一防御"
+    },
+    {
+      "stat": "stat_crit_chance",
+      "label": "暴击率",
+      "priority": 4,
+      "phase": "中后期",
+      "target": "30–50%",
+      "note": "拳暴击 x2；利爪+精准 2 件再 +3%"
+    },
+    {
+      "stat": "stat_max_hp",
+      "label": "最大生命",
+      "priority": 5,
+      "phase": "中期",
+      "target": "90–120",
+      "note": "贴脸容错"
+    },
+    {
+      "stat": "stat_lifesteal",
+      "label": "吸血",
+      "priority": 6,
+      "phase": "中期",
+      "target": "8–12%",
+      "note": "极高频攻击吸血效率高"
+    },
+    {
+      "stat": "stat_armor",
+      "label": "护甲",
+      "priority": 7,
+      "phase": "后期",
+      "target": "8–12",
+      "note": "防暴毙"
+    },
+    {
+      "stat": "stat_percent_damage",
+      "label": "伤害 %",
+      "priority": 8,
+      "phase": "中期",
+      "target": "随缘",
+      "note": "通用乘区"
+    },
+    {
+      "stat": "stat_speed",
+      "label": "移速",
+      "priority": 9,
+      "phase": "全程",
+      "target": "20%+",
+      "note": "短手追怪/躲弹，全能者 +5%"
+    }
+  ],
+  "sets": [
+    {
+      "set": "set_unarmed",
+      "name": "徒手 / Unarmed",
+      "target_count": 6,
+      "bonus_at_target": "6 件：+15% 闪避",
+      "ladder": "2/3/4/5/6 件：+3/+6/+9/+12/+15% 闪避",
+      "note": "拳、强拳、利爪、烈焰黄铜指虎、掌、缠手带均属徒手"
+    },
+    {
+      "set": "set_explosive",
+      "name": "爆炸 / Explosive",
+      "target_count": 2,
+      "bonus_at_target": "2 件：+5% 爆炸范围",
+      "ladder": "2/3/4/5/6 件：+5/+10/+15/+20/+25% 爆炸范围",
+      "note": "2 把强拳触发，增强清群"
+    }
+  ],
+  "weapon_progression": [
+    {
+      "phase": "开局（1–3 波）",
+      "weapons": [
+        {
+          "id": "weapon_fist",
+          "zh": "拳",
+          "tier": 1,
+          "count": 1,
+          "role": "核心",
+          "note": "1 级 8 伤/0.22 秒，极快；全能者起手可选拳头"
+        }
+      ],
+      "note": "先只拿徒手武器；利爪/烈焰指虎也可临时打工"
+    },
+    {
+      "phase": "前期（4–8 波）",
+      "weapons": [
+        {
+          "id": "weapon_fist",
+          "zh": "拳",
+          "tier": 2,
+          "count": 3,
+          "role": "核心"
+        },
+        {
+          "id": "weapon_claw",
+          "zh": "利爪",
+          "tier": 1,
+          "count": 1,
+          "role": "过渡/暴击",
+          "note": "0.22 秒一击，吃攻速+近战"
+        }
+      ],
+      "note": "凑 4 件徒手拿 +9% 闪避；拳同款优先合成"
+    },
+    {
+      "phase": "中期（9–14 波）",
+      "weapons": [
+        {
+          "id": "weapon_fist",
+          "zh": "拳",
+          "tier": 3,
+          "count": 4,
+          "role": "核心"
+        },
+        {
+          "id": "weapon_power_fist",
+          "zh": "强拳",
+          "tier": 3,
+          "count": 1,
+          "role": "爆炸清群",
+          "note": "3 级 40 伤/0.13 秒 + 爆炸"
+        },
+        {
+          "id": "weapon_claw",
+          "zh": "利爪",
+          "tier": 3,
+          "count": 1,
+          "role": "暴击/精准"
+        }
+      ],
+      "note": "开始堆闪避/吸血；拳 3 级 32 伤/0.13 秒已经很强"
+    },
+    {
+      "phase": "后期（15–20 波）",
+      "weapons": [
+        {
+          "id": "weapon_fist",
+          "zh": "拳",
+          "tier": 4,
+          "count": 4,
+          "role": "核心",
+          "note": "4 级 64 伤/0.03 秒"
+        },
+        {
+          "id": "weapon_power_fist",
+          "zh": "强拳",
+          "tier": 4,
+          "count": 2,
+          "role": "清群/爆炸",
+          "note": "4 级 80 伤/0.03 秒 + 爆炸范围"
+        }
+      ],
+      "note": "6 徒手 +15% 闪避；若需要远程/暴击可换 2 把利爪/烈焰黄铜指虎"
+    }
+  ],
+  "final_loadout": [
+    {
+      "id": "weapon_fist",
+      "zh": "拳",
+      "tier": 4,
+      "count": 4,
+      "role": "核心单体爆发（unarmed）",
+      "sets": [
+        "unarmed"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 91,
+        "damage": 64,
+        "cooldown_frames": 2,
+        "crit_chance": 0.01,
+        "range": 150,
+        "scaling": [
+          "melee_damagex1"
+        ]
+      }
+    },
+    {
+      "id": "weapon_power_fist",
+      "zh": "强拳",
+      "tier": 4,
+      "count": 2,
+      "role": "清群 / 爆炸（unarmed+explosive）",
+      "sets": [
+        "unarmed",
+        "explosive"
+      ],
+      "tier_stats": {
+        "tier": 4,
+        "price": 221,
+        "damage": 80,
+        "cooldown_frames": 2,
+        "crit_chance": 0.01,
+        "range": 150,
+        "scaling": [
+          "melee_damagex1"
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "烈焰指虎版",
+      "changes": [
+        {
+          "id": "weapon_flaming_brass_knuckles",
+          "zh": "烈焰黄铜指虎",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把强拳"
+        }
+      ],
+      "note": "unarmed+fire：4 级 80 伤/0.03 秒 + 燃烧；多火焰 2 件 +1 元素（可惜近战流不堆元素）"
+    },
+    {
+      "name": "利爪暴击版",
+      "changes": [
+        {
+          "id": "weapon_claw",
+          "zh": "利爪",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把强拳"
+        }
+      ],
+      "note": "unarmed+precise：4 级 25 伤/0.05 秒、吃攻速 0.3+近战 0.5；徒手 6 +15% 闪避 + 精准 2 +3% 暴击"
+    },
+    {
+      "name": "缠手带重击版",
+      "changes": [
+        {
+          "id": "weapon_cestus",
+          "zh": "缠手带",
+          "tier": 4,
+          "count": 2,
+          "role": "替换 2 把拳"
+        }
+      ],
+      "note": "unarmed+blunt：4 级 100 伤/0.52 秒，慢但单发高、吃近战 1.0；补钝器 2 件 +1 护甲 -2% 速度"
+    }
+  ],
+  "item_priorities": [
+    {
+      "priority": "S",
+      "label": "核心",
+      "items": [
+        {
+          "id": "item_potato",
+          "zh": "土豆",
+          "tier": 4,
+          "price": 95,
+          "stats": [
+            "+3 Max HP",
+            "+2 HP Regeneration",
+            "+1 % Life Steal",
+            "+5 % Damage",
+            "+5 % Attack Speed",
+            "+3 % Speed",
+            "+3 % Dodge",
+            "+1 Armor",
+            "+5 Luck"
+          ],
+          "why": "+3 最大生命 +2 再生 +1% 吸血 +5% 伤害/攻速 +3% 速度/闪避 +1 护甲 +5 幸运"
+        },
+        {
+          "id": "item_acid",
+          "zh": "酸液",
+          "tier": 2,
+          "price": 65,
+          "stats": [
+            "+8 Max HP",
+            "-2 % Dodge",
+            "-2 Knockback"
+          ],
+          "why": "+8 最大生命（-2% 闪避 -2 击退），Meta 全能者套核心之一"
+        },
+        {
+          "id": "item_clover",
+          "zh": "三叶草",
+          "tier": 3,
+          "price": 65,
+          "stats": [
+            "+20 Luck",
+            "+6 % Dodge",
+            "-2 % Life Steal"
+          ],
+          "why": "+20 幸运 +6% 闪避（-2% 吸血）"
+        },
+        {
+          "id": "item_alien_eyes",
+          "zh": "异形眼球",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "Shoots 6 alien eyes around you every 3 seconds dealing 6 (+50%) damage each"
+          ],
+          "why": "每 3 秒放 6 颗异形眼球（6+50% 伤害），补短手远程"
+        },
+        {
+          "id": "item_whetstone",
+          "zh": "磨刀石",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+4 % Life Steal",
+            "-3 Knockback"
+          ],
+          "why": "+4% 吸血（-3 击退），极高频攻击吸血快"
+        },
+        {
+          "id": "item_cape",
+          "zh": "斗篷",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "+5 % Life Steal",
+            "+20 % Dodge",
+            "-2 Melee Damage",
+            "-2 Ranged Damage",
+            "-2 Elemental Damage"
+          ],
+          "why": "+5% 吸血 +20% 闪避（-2 近/远/元素；会扣 2 近战，手短流很吃闪避仍值得）"
+        },
+        {
+          "id": "item_adrenaline",
+          "zh": "肾上腺素",
+          "tier": 3,
+          "price": 60,
+          "stats": [
+            "+5 % Dodge",
+            "50% chance to heal 5 HP when dodging an attack"
+          ],
+          "why": "+5% 闪避；闪避 50% 回 5 血"
+        },
+        {
+          "id": "item_riposte",
+          "zh": "反击",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+2 Melee Damage",
+            "100% chance to deal 1 (300%) damage to an enemy when dodging their attack"
+          ],
+          "why": "+2 近战；闪避后 100% 反击 300% 伤害，与高闪避联动"
+        },
+        {
+          "id": "item_leather_vest",
+          "zh": "皮革背心",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+2 Armor",
+            "+6 % Dodge",
+            "-3 Max HP"
+          ],
+          "why": "+2 护甲 +6% 闪避（-3 最大生命）"
+        },
+        {
+          "id": "item_mastery",
+          "zh": "精湛技艺",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+6 Melee Damage",
+            "-3 Ranged Damage"
+          ],
+          "why": "+6 近战（-3 远程）"
+        },
+        {
+          "id": "item_big_arms",
+          "zh": "巨臂",
+          "tier": 4,
+          "price": 105,
+          "stats": [
+            "+12 Melee Damage",
+            "+6 Ranged Damage",
+            "+3 Knockback",
+            "-3 % Attack Speed",
+            "-3 % Speed"
+          ],
+          "why": "+12 近战 +6 远程 +3 击退（-3% 攻速/速度）"
+        },
+        {
+          "id": "item_coffee",
+          "zh": "咖啡",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+10 % Attack Speed",
+            "-2 % Damage"
+          ],
+          "why": "+10% 攻速（-2% 伤害）"
+        }
+      ]
+    },
+    {
+      "priority": "A",
+      "label": "高价值",
+      "items": [
+        {
+          "id": "item_gummy_berserker",
+          "zh": "软糖狂战士",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "+5 % Attack Speed",
+            "+25 Range",
+            "-1 Armor"
+          ],
+          "why": "+5% 攻速 +25 范围（-1 护甲）"
+        },
+        {
+          "id": "item_saltwater",
+          "zh": "盐水",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+2 Melee Damage",
+            "+3 % Attack Speed",
+            "+10 % Speed for 3 seconds when you take damage",
+            "-1 Elemental Damage"
+          ],
+          "why": "+2 近战 +3% 攻速（-1 元素）"
+        },
+        {
+          "id": "item_boxing_glove",
+          "zh": "拳击手套",
+          "tier": 1,
+          "price": 18,
+          "stats": [
+            "+1 Melee Damage",
+            "+3 Knockback"
+          ],
+          "why": "+1 近战 +3 击退，推开贴脸怪缓解短手"
+        },
+        {
+          "id": "item_little_muscley_dude",
+          "zh": "肌肉小子",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+3 Melee Damage",
+            "+5 Max HP",
+            "-15 Range"
+          ],
+          "why": "+3 近战 +5 最大生命（-15 范围）"
+        },
+        {
+          "id": "item_goat_skull",
+          "zh": "山羊头骨",
+          "tier": 1,
+          "price": 25,
+          "stats": [
+            "+3 Melee Damage",
+            "-2 % Crit Chance"
+          ],
+          "why": "+3 近战（-2% 暴击）"
+        },
+        {
+          "id": "item_exoskeleton",
+          "zh": "外骨骼",
+          "tier": 4,
+          "price": 90,
+          "stats": [
+            "+3 Armor",
+            "+5 % Crit Chance",
+            "+5 Engineering",
+            "+5 % Speed",
+            "-2 HP Regeneration",
+            "-2 % Life Steal"
+          ],
+          "why": "+3 护甲 +5% 暴击 +5 工程 +5% 速度"
+        },
+        {
+          "id": "item_triangle_of_power",
+          "zh": "三角之力",
+          "tier": 3,
+          "price": 65,
+          "stats": [
+            "+20 % Damage",
+            "+1 Armor",
+            "-2 % Damage when you take damage until the end of the wave"
+          ],
+          "why": "+20% 伤害 +1 护甲"
+        },
+        {
+          "id": "item_medal",
+          "zh": "勋章",
+          "tier": 2,
+          "price": 55,
+          "stats": [
+            "+3 Max HP",
+            "+3 % Damage",
+            "+1 Armor",
+            "+3 % Speed",
+            "-4 % Crit Chance"
+          ],
+          "why": "+3 最大生命 +3% 伤害 +1 护甲 +3% 速度（-4% 暴击）"
+        },
+        {
+          "id": "item_metal_plate",
+          "zh": "金属板",
+          "tier": 2,
+          "price": 40,
+          "stats": [
+            "+2 Armor",
+            "-3 % Damage"
+          ],
+          "why": "+2 护甲（-3% 伤害）"
+        },
+        {
+          "id": "item_warrior_helmet",
+          "zh": "士兵头盔",
+          "tier": 3,
+          "price": 80,
+          "stats": [
+            "+3 Armor",
+            "+5 Max HP",
+            "-5 % Speed"
+          ],
+          "why": "+3 护甲 +5 最大生命（-5% 速度）"
+        },
+        {
+          "id": "item_tentacle",
+          "zh": "触手",
+          "tier": 2,
+          "price": 35,
+          "stats": [
+            "+3 % Crit Chance",
+            "+20% chance to heal 1 HP when killing an enemy with a critical hit"
+          ],
+          "why": "+3% 暴击；暴击击杀 20% 回 1 血"
+        },
+        {
+          "id": "item_sunglasses",
+          "zh": "墨镜",
+          "tier": 2,
+          "price": 50,
+          "stats": [
+            "+10 % Crit Chance",
+            "-1 Armor"
+          ],
+          "why": "+10% 暴击（-1 护甲）"
+        },
+        {
+          "id": "item_bloody_hand",
+          "zh": "血淋淋的手",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "+10 % Life Steal",
+            "+2 % Damage for every 1 % Life Steal you have",
+            "You take 1 damage per second (does not give invulnerability time)"
+          ],
+          "why": "+10% 吸血；每 1% 吸血 +2% 伤害（每秒自伤 1，需吸血/血量兜底）"
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "label": "可选 / 情境",
+      "items": [
+        {
+          "id": "item_claw_tree",
+          "zh": "利爪树",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+1 Melee Damage",
+            "+3 % Crit Chance",
+            "-1 Max HP"
+          ],
+          "why": "+1 近战 +3% 暴击（-1 最大生命）"
+        },
+        {
+          "id": "item_plant",
+          "zh": "植物",
+          "tier": 1,
+          "price": 15,
+          "stats": [
+            "+3 HP Regeneration",
+            "-1 % Life Steal"
+          ],
+          "why": "+3 生命再生（-1% 吸血）"
+        },
+        {
+          "id": "item_blood_leech",
+          "zh": "血蛭",
+          "tier": 2,
+          "price": 45,
+          "stats": [
+            "+2 % Life Steal",
+            "+2 HP Regeneration",
+            "-3 Harvesting"
+          ],
+          "why": "+2% 吸血 +2 生命再生（-3 收获）"
+        },
+        {
+          "id": "item_beanie",
+          "zh": "无檐小便帽",
+          "tier": 1,
+          "price": 20,
+          "stats": [
+            "+4 % Speed",
+            "-6 Range"
+          ],
+          "why": "+4% 速度 -6 范围；短手流范围本来就低，慎拿"
+        },
+        {
+          "id": "item_giant_belt",
+          "zh": "巨型带",
+          "tier": 4,
+          "price": 110,
+          "stats": [
+            "Critical hits deal 10% of an enemy’s current health as bonus damage (1% for bosses and elites)"
+          ],
+          "why": "暴击额外 10% 当前生命伤害；暴击率高时可选"
+        }
+      ]
+    }
+  ],
+  "avoid_items": [
+    {
+      "id": "item_ball_and_chain",
+      "zh": "链球",
+      "tier": 3,
+      "price": 75,
+      "stats": [
+        "+15 % Damage",
+        "+3 Armor",
+        "+5 Knockback",
+        "-3 % Speed",
+        "Weapons have a minimum cooldown of 0.75 seconds between attacks"
+      ],
+      "why": "武器最小攻击间隔 0.75 秒，直接毁灭拳/强拳 0.03 秒的极限攻速"
+    },
+    {
+      "id": "item_heavy_bullets",
+      "zh": "重型子弹",
+      "tier": 4,
+      "price": 100,
+      "stats": [
+        "+5 Ranged Damage",
+        "+10 % Damage",
+        "+10 Range",
+        "-5 % Attack Speed",
+        "-5 % Crit Chance"
+      ],
+      "why": "远程向，且 -5% 攻速 -5% 暴击，拳/利爪吃攻速暴击"
+    },
+    {
+      "id": "item_scope",
+      "zh": "瞄准镜",
+      "tier": 2,
+      "price": 48,
+      "stats": [
+        "+2 Ranged Damage",
+        "+25 Range",
+        "-7 % Attack Speed"
+      ],
+      "why": "+2 远程 -7% 攻速，无收益还拖攻速"
+    },
+    {
+      "id": "item_lens",
+      "zh": "镜片",
+      "tier": 1,
+      "price": 20,
+      "stats": [
+        "+1 Ranged Damage",
+        "-5 Range"
+      ],
+      "why": "+1 远程，无收益"
+    },
+    {
+      "id": "item_gnome",
+      "zh": "地精",
+      "tier": 4,
+      "price": 100,
+      "stats": [
+        "+10 Melee Damage",
+        "+10 Elemental Damage",
+        "-20 Range",
+        "-20% pickup range"
+      ],
+      "why": "+10 近战 +10 元素但 -20 范围 -20% 拾取，手短流范围更缺"
+    },
+    {
+      "id": "item_glass_cannon",
+      "zh": "玻璃大炮",
+      "tier": 3,
+      "price": 75,
+      "stats": [
+        "+25 % Damage",
+        "-3 Armor"
+      ],
+      "why": "+25% 伤害 -3 护甲，手短贴脸负甲风险高"
+    },
+    {
+      "id": "item_stone_skin",
+      "zh": "石头皮肤",
+      "tier": 3,
+      "price": 85,
+      "stats": [
+        "+1 Max HP for every permanent 1 Armor you have",
+        "-6 % Attack Speed"
+      ],
+      "why": "-6% 攻速换血量，攻速是拳类核心"
+    }
+  ],
+  "shop_rules": [
+    "看到拳/强拳必买并合并；4 级拳 64 伤/0.03 秒是全游戏最高单体近战 DPS 之一。",
+    "第 8 波后优先补移速/击退/闪避/吸血：短手 150 射程怕远程怪和自爆怪，别只堆近战伤害。",
+    "升级时优先近战伤害、攻速、闪避、暴击；后期再补护甲/最大生命。",
+    "不要买任何“最小攻击间隔/减攻速”道具；拿到斗篷后注意会扣 2 点近战，需用巨臂/精湛技艺补回。",
+    "中期出现利爪/烈焰指虎可拿来应对远程怪/群怪，但保持 6 徒手吃 +15% 闪避。"
+  ],
+  "sources": [
+    {
+      "title": "MetaBrotato – Well Rounded Harvesting Machine（2 强拳 + 2 电锯 + 2 船长的剑）",
+      "url": "https://www.metabrotato.com/strategies/well-rounded-harvesting-machine-build"
+    },
+    {
+      "title": "MetaBrotato – Well Rounded Max Damage Potato Overload（2 拳 + 酸液/异形眼球/三叶草）",
+      "url": "https://www.metabrotato.com/strategies/well-rounded-max-damage-potato-overload"
+    },
+    {
+      "title": "Brotato Wiki – Weapon Classes（Unarmed +15% 闪避）",
+      "url": "https://brotato.wiki.spellsandguns.com/Weapon_class"
+    },
+    {
+      "title": "本地《全能者构筑指南》– 徒手/工具/原始武器说明",
+      "url": "D:\\game\\角色档案\\全能者\\构筑指南.md"
+    }
+  ]
+}
